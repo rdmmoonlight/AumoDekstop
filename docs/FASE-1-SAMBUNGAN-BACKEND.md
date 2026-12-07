@@ -181,7 +181,7 @@ Setelah semua selesai:
 
 ### 1.12 Pesan galat seragam
 
-- [ ] Tambahkan pemetaan status di `ApiService`:
+- [x] Tambahkan pemetaan status di `ApiService`:
 
 | Status | Pesan                                                                                          |
 | ------ | ---------------------------------------------------------------------------------------------- |
