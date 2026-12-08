@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AumoDekstop\AumoDekstop.csproj" />
+    <ProjectReference Include="..\AumoDesktop\AumoDesktop.csproj" />
   </ItemGroup>
 
 </Project>
