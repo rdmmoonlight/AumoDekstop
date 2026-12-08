@@ -8,20 +8,20 @@ Rujukan: `docs/PETA-APLIKASI-UTUH.md` (T10, K4, K5).
 
 Folder `Shared` tidak ada di repo (Git tidak mencatat folder kosong). Komponen yang sama ada di beberapa tempat:
 
-| Jenis | Salinan yang ada | Baris XAML |
-| ----- | ---------------- | ---------- |
-| Kartu "belum ada periode" | `Reports/FinancialStatements/Controls/NoPeriodCardControl` | 91 |
-| | `Reports/TrialBalances/Controls/NoPeriodCardControl` | 72 |
-| | `Reports/Journals/States/NoPeriodState` | 46 |
-| | `Reports/GeneralLedgers/States/GeneralLedgersNoPeriodState` | 68 |
-| Status memuat | `Reports/FinancialStatements/Controls/LoadingStateControl` | 46 |
-| Pita pesan | `Reports/FinancialStatements/Controls/ErrorAlertControl` | 84 |
-| | `Reports/TrialBalances/Controls/BalanceAlertControl` | 40 |
-| | `Periods/Controls/PeriodsAlertsControl` | 48 |
-| | `JournalEntry/Controls/JournalAlertsControl` | 41 |
-| Dialog hapus | `ChartOfAccounts/Dialogs/DeleteAccountDialog.cs`, `Reports/Journals/Dialogs/DeleteEntryDialog` | — |
-| Format angka dan tanggal | `FinancialStatementFormatter`, `TrialBalanceFormatter`, `PeriodFormatter`, `JournalEntriesHelpers` | — |
-| Warna lokal | Resource `Gray50HalfBrush`, `Gray100Brush`, `Gray300Brush`, dan sejenisnya didefinisikan di dalam kontrol, padahal ada `Styles/AppColors.xaml` | — |
+| Jenis                     | Salinan yang ada                                                                                                                               | Baris XAML |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Kartu "belum ada periode" | `Reports/FinancialStatements/Controls/NoPeriodCardControl`                                                                                     | 91         |
+|                           | `Reports/TrialBalances/Controls/NoPeriodCardControl`                                                                                           | 72         |
+|                           | `Reports/Journals/States/NoPeriodState`                                                                                                        | 46         |
+|                           | `Reports/GeneralLedgers/States/GeneralLedgersNoPeriodState`                                                                                    | 68         |
+| Status memuat             | `Reports/FinancialStatements/Controls/LoadingStateControl`                                                                                     | 46         |
+| Pita pesan                | `Reports/FinancialStatements/Controls/ErrorAlertControl`                                                                                       | 84         |
+|                           | `Reports/TrialBalances/Controls/BalanceAlertControl`                                                                                           | 40         |
+|                           | `Periods/Controls/PeriodsAlertsControl`                                                                                                        | 48         |
+|                           | `JournalEntry/Controls/JournalAlertsControl`                                                                                                   | 41         |
+| Dialog hapus              | `ChartOfAccounts/Dialogs/DeleteAccountDialog.cs`, `Reports/Journals/Dialogs/DeleteEntryDialog`                                                 | —          |
+| Format angka dan tanggal  | `FinancialStatementFormatter`, `TrialBalanceFormatter`, `PeriodFormatter`, `JournalEntriesHelpers`                                             | —          |
+| Warna lokal               | Resource `Gray50HalfBrush`, `Gray100Brush`, `Gray300Brush`, dan sejenisnya didefinisikan di dalam kontrol, padahal ada `Styles/AppColors.xaml` | —          |
 
 Kontrol `NoPeriodCardControl` di FinancialStatements dan TrialBalances memiliki isi yang hampir sama. Perbedaannya hanya `x:Class` dan blok `UserControl.Resources` palet warna.
 
@@ -61,9 +61,9 @@ Urutan dari risiko terendah. Satu langkah = satu commit. Setiap langkah dua taha
 
 ### 2.1 Pemformat (Formatting)
 
-- [ ] Buat `CurrencyFormatter.Format(decimal?)` dan `FormatPercent(decimal?)`. Ambil perilaku dari `FinancialStatementFormatter.FormatCurrency` dan `FormatPercent`.
-- [ ] Buat `NumberFormatter.Format(decimal?)`. Ambil perilaku dari `TrialBalanceFormatter.FormatNumber`. Satu aturan untuk nol, negatif, dan pemisah ribuan.
-- [ ] Buat `DateFormatter.FormatDate(string?)` dan `FormatPeriod(string?)`. Ambil dari `JournalEntriesHelpers.FormatDate` dan `PeriodFormatter.FormatPeriodDate`.
+- [x] Buat `CurrencyFormatter.Format(decimal?)` dan `FormatPercent(decimal?)`. Ambil perilaku dari `FinancialStatementFormatter.FormatCurrency` dan `FormatPercent`.
+- [x] Buat `NumberFormatter.Format(decimal?)`. Ambil perilaku dari `TrialBalanceFormatter.FormatNumber`. Satu aturan untuk nol, negatif, dan pemisah ribuan.
+- [x] Buat `DateFormatter.FormatDate(string?)` dan `FormatPeriod(string?)`. Ambil dari `JournalEntriesHelpers.FormatDate` dan `PeriodFormatter.FormatPeriodDate`.
 - [ ] Sebelum menghapus yang lama, tulis uji sederhana: nilai `null`, `0`, negatif, dan angka besar menghasilkan keluaran identik dengan formatter lama. Bila ada beda, putuskan satu format dan catat di PR.
 - [ ] Ganti pemanggil per fitur (FinancialStatements → TrialBalances → Periods → JournalEntry).
 - [ ] Hapus `FinancialStatementFormatter`, `TrialBalanceFormatter`, `PeriodFormatter`, dan fungsi format di `JournalEntriesHelpers`. Pertahankan `CalculateTotals` di fitur JournalEntry.
@@ -113,29 +113,29 @@ Urutan dari risiko terendah. Satu langkah = satu commit. Setiap langkah dua taha
 
 ## Pemetaan Lama → Baru
 
-| Lama | Baru |
-| ---- | ---- |
-| `FinancialStatementFormatter.FormatCurrency/FormatPercent` | `CurrencyFormatter` |
-| `TrialBalanceFormatter.FormatNumber` | `NumberFormatter` |
-| `PeriodFormatter.FormatPeriodDate`, `JournalEntriesHelpers.FormatDate` | `DateFormatter` |
-| `JournalEntriesHelpers.FormatCurrency` | `CurrencyFormatter` |
-| `LoadingStateControl` | `LoadingState` |
-| `ErrorAlertControl`, `BalanceAlertControl`, `PeriodsAlertsControl`, `JournalAlertsControl` | `AlertBanner` |
-| `NoPeriodCardControl` ×2, `NoPeriodState`, `GeneralLedgersNoPeriodState`, `JournalEmptyState` | `StateCard` |
-| `DeleteAccountDialog`, `DeleteEntryDialog` | `ConfirmDialog` |
-| `GeneralLedgersPageHeader` | `PageHeader` |
+| Lama                                                                                          | Baru                |
+| --------------------------------------------------------------------------------------------- | ------------------- |
+| `FinancialStatementFormatter.FormatCurrency/FormatPercent`                                    | `CurrencyFormatter` |
+| `TrialBalanceFormatter.FormatNumber`                                                          | `NumberFormatter`   |
+| `PeriodFormatter.FormatPeriodDate`, `JournalEntriesHelpers.FormatDate`                        | `DateFormatter`     |
+| `JournalEntriesHelpers.FormatCurrency`                                                        | `CurrencyFormatter` |
+| `LoadingStateControl`                                                                         | `LoadingState`      |
+| `ErrorAlertControl`, `BalanceAlertControl`, `PeriodsAlertsControl`, `JournalAlertsControl`    | `AlertBanner`       |
+| `NoPeriodCardControl` ×2, `NoPeriodState`, `GeneralLedgersNoPeriodState`, `JournalEmptyState` | `StateCard`         |
+| `DeleteAccountDialog`, `DeleteEntryDialog`                                                    | `ConfirmDialog`     |
+| `GeneralLedgersPageHeader`                                                                    | `PageHeader`        |
 
 ## Pola Halaman Setelah Fase 2
 
 Setiap halaman laporan memakai satu `LoadState` pada ViewModel dan menampilkan satu keadaan:
 
-| `LoadState` | Tampilan |
-| ----------- | -------- |
-| `Loading` | `LoadingState` |
-| `NoPeriod` | `StateCard` (tanpa periode) |
-| `Empty` | `StateCard` (data kosong) |
-| `Error` | `AlertBanner` + tombol "Coba lagi" |
-| `Loaded` | Tabel fitur |
+| `LoadState` | Tampilan                           |
+| ----------- | ---------------------------------- |
+| `Loading`   | `LoadingState`                     |
+| `NoPeriod`  | `StateCard` (tanpa periode)        |
+| `Empty`     | `StateCard` (data kosong)          |
+| `Error`     | `AlertBanner` + tombol "Coba lagi" |
+| `Loaded`    | Tabel fitur                        |
 
 ## Selesai Fase 2 Bila
 
