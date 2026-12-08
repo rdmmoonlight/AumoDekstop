@@ -2,12 +2,19 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace AumoDesktop.Services;
 
+[JsonSerializable(typeof(Dictionary<string, string>))]
+[JsonSourceGenerationOptions(WriteIndented = true)]
+internal partial class AppLocalSettingsJsonContext : JsonSerializerContext
+{
+}
+
 /// <summary>
 /// Penyimpanan pengaturan lokal berbasis file JSON di %LOCALAPPDATA%\AumoDesktop\settings.json.
-/// Pengganti ApplicationData.Current.LocalSettings untuk aplikasi unpackaged (WindowsPackageType=None).
+/// Menggunakan JsonSerializerContext (source generator) agar aman saat reflection-based serialization dinonaktifkan.
 /// </summary>
 public static class AppLocalSettings
 {
@@ -98,7 +105,9 @@ public static class AppLocalSettings
             if (File.Exists(_filePath))
             {
                 var json = File.ReadAllText(_filePath);
-                _cache = JsonSerializer.Deserialize<Dictionary<string, string>>(json)
+                _cache = JsonSerializer.Deserialize(
+                             json,
+                             AppLocalSettingsJsonContext.Default.DictionaryStringString)
                          ?? new Dictionary<string, string>(StringComparer.Ordinal);
                 return _cache;
             }
@@ -117,7 +126,9 @@ public static class AppLocalSettings
         try
         {
             Directory.CreateDirectory(_folder);
-            var json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true });
+            var json = JsonSerializer.Serialize(
+                data,
+                AppLocalSettingsJsonContext.Default.DictionaryStringString);
             File.WriteAllText(_filePath, json);
             return true;
         }
