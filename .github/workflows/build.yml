@@ -24,7 +24,7 @@ jobs:
         configuration: [Release]
 
     env:
-      Project_Path: AumoDesktop.csproj
+      Project_Path: AumoDesktop/AumoDesktop.csproj
 
     steps:
       - name: Checkout
