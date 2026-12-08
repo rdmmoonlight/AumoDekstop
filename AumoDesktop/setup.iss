@@ -1,5 +1,5 @@
 ; --- KONFIGURASI DASAR (MERUJUK KE AumoDesktop.csproj) ---
-#define MyAppName "AumoDesktop"
+#define MyAppName "Aumo Desktop"
 
 ; Bungkus dengan #ifndef agar parameter /DMyAppVersion dari GitHub Actions tidak tertimpa
 #ifndef MyAppVersion
@@ -26,9 +26,9 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 
-; Konfigurasi Output Installer (hanya satu OutputBaseFilename)
-OutputDir=OutputInstaller
-OutputBaseFilename=Setup_{#MyAppName}_v{#MyAppVersion}_{#TargetRID}
+; Konfigurasi Output Installer (mengacu ke root repositori agar selaras dengan workflow)
+OutputDir=..\OutputInstaller
+OutputBaseFilename=Setup_AumoDesktop_v{#MyAppVersion}_{#TargetRID}
 SetupIconFile=Assets\AppIcon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
@@ -59,8 +59,8 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "codesign.cer"; DestDir: "{tmp}"; Flags: deleteafterinstall
+Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\codesign.cer"; DestDir: "{tmp}"; Flags: deleteafterinstall
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
