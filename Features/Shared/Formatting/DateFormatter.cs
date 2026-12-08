@@ -3,6 +3,7 @@ using System;
 using System.Globalization;
 
 namespace AumoDekstop.Features.Shared.Formatting;
+
 public static class DateFormatter
 {
     private static readonly CultureInfo IndonesianCulture = new("id-ID");

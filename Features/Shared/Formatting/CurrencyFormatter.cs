@@ -3,6 +3,7 @@ using System;
 using System.Globalization;
 
 namespace AumoDekstop.Features.Shared.Formatting;
+
 public static class CurrencyFormatter
 {
     private static readonly CultureInfo IdCulture = new("id-ID");
