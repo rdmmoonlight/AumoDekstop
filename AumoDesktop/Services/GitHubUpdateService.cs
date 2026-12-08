@@ -23,7 +23,7 @@ public sealed class UpdateInfo
 public class GitHubUpdateService
 {
     private const string RepoOwner = "rdmmoonlight";
-    private const string RepoName = "AumoDesktop";
+    private const string RepoName = "AumoDesktopApp";
 
     private static readonly HttpClient _httpClient = new()
     {
