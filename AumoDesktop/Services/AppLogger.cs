@@ -11,6 +11,7 @@ namespace AumoDesktop.Services;
 public static class AppLogger
 {
     private const string FileName = "crash_log.txt";
+    private const int RetentionDays = 30;
     private const long MaxBytes = 200_000;
     public const string EmptyMessage = "Belum ada log.";
 
@@ -48,22 +49,9 @@ public static class AppLogger
             Directory.CreateDirectory(baseDir);
             _logFilePath = Path.Combine(baseDir, FileName);
 
-            _logger = new LoggerConfiguration()
-                .MinimumLevel.Debug()
-                .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
-                .MinimumLevel.Override("System", LogEventLevel.Warning)
-                .WriteTo.File(
-                    path: _logFilePath,
-                    formatProvider: CultureInfo.InvariantCulture,
-                    fileSizeLimitBytes: MaxBytes,
-                    rollOnFileSizeLimit: true,
-                    retainedFileCountLimit: 3,
-                    shared: true,
-                    flushToDiskInterval: TimeSpan.FromSeconds(1),
-                    encoding: Encoding.UTF8,
-                    outputTemplate: "{NewLine}[{Timestamp:yyyy-MM-dd HH:mm:ss}] {Level:u4}/{SourceContext}: {Message:lj}{NewLine}{Exception}")
-                .CreateLogger();
+            CleanupExpiredLogFiles(baseDir, RetentionDays);
 
+            _logger = CreateFileLogger(_logFilePath);
             Log.Logger = _logger;
             _initialized = true;
         }
@@ -127,22 +115,8 @@ public static class AppLogger
                     var dir = Path.GetDirectoryName(_logFilePath);
                     if (!string.IsNullOrEmpty(dir))
                     {
-                        _logger = new LoggerConfiguration()
-                            .MinimumLevel.Debug()
-                            .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
-                            .MinimumLevel.Override("System", LogEventLevel.Warning)
-                            .WriteTo.File(
-                                path: _logFilePath,
-                                formatProvider: CultureInfo.InvariantCulture,
-                                fileSizeLimitBytes: MaxBytes,
-                                rollOnFileSizeLimit: true,
-                                retainedFileCountLimit: 3,
-                                shared: true,
-                                flushToDiskInterval: TimeSpan.FromSeconds(1),
-                                encoding: Encoding.UTF8,
-                                outputTemplate: "{NewLine}[{Timestamp:yyyy-MM-dd HH:mm:ss}] {Level:u4}/{SourceContext}: {Message:lj}{NewLine}{Exception}")
-                            .CreateLogger();
-
+                        CleanupExpiredLogFiles(dir, RetentionDays);
+                        _logger = CreateFileLogger(_logFilePath);
                         Log.Logger = _logger;
                     }
                 }
@@ -228,6 +202,59 @@ public static class AppLogger
         catch
         {
             // Jangan biarkan logging menyebabkan crash tambahan.
+        }
+    }
+
+    private static ILogger CreateFileLogger(string logFilePath)
+    {
+        return new LoggerConfiguration()
+            .MinimumLevel.Debug()
+            .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+            .MinimumLevel.Override("System", LogEventLevel.Warning)
+            .WriteTo.File(
+                path: logFilePath,
+                formatProvider: CultureInfo.InvariantCulture,
+                fileSizeLimitBytes: MaxBytes,
+                rollOnFileSizeLimit: true,
+                retainedFileCountLimit: 3,
+                shared: true,
+                flushToDiskInterval: TimeSpan.FromSeconds(1),
+                encoding: Encoding.UTF8,
+                outputTemplate: "{NewLine}[{Timestamp:yyyy-MM-dd HH:mm:ss}] {Level:u4}/{SourceContext}: {Message:lj}{NewLine}{Exception}")
+            .CreateLogger();
+    }
+
+    private static void CleanupExpiredLogFiles(string directory, int maxAgeDays)
+    {
+        try
+        {
+            if (!Directory.Exists(directory))
+            {
+                return;
+            }
+
+            // Batas usia kalender: file dengan tanggal modifikasi lokal lebih lama dari 30 hari kalender.
+            DateTime cutoffDate = DateTime.Today.AddDays(-maxAgeDays);
+
+            foreach (string filePath in Directory.EnumerateFiles(directory, "*.log*"))
+            {
+                try
+                {
+                    DateTime fileDate = File.GetLastWriteTime(filePath).Date;
+                    if (fileDate < cutoffDate)
+                    {
+                        File.Delete(filePath);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"[WARN/AppLogger] Gagal menghapus file log lama '{filePath}': {ex.Message}");
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"[WARN/AppLogger] Gagal memindai folder log '{directory}': {ex.Message}");
         }
     }
 
