@@ -1,24 +1,30 @@
-
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 
 namespace AumoDesktop.Services;
+
 /// <summary>
 /// Penyimpanan pengaturan lokal berbasis file JSON di %LOCALAPPDATA%\AumoDesktop\settings.json.
-/// Pengganti ApplicationData.Current.LocalSettings, yang melempar exception pada aplikasi
-/// unpackaged (WindowsPackageType=None) karena tidak memiliki package identity.
+/// Pengganti ApplicationData.Current.LocalSettings untuk aplikasi unpackaged (WindowsPackageType=None).
 /// </summary>
 public static class AppLocalSettings
 {
+    private const string AppFolderName = "AumoDesktop";
+    private const string SettingsFileName = "settings.json";
+    private const string SourceContext = "AppLocalSettings";
+
     private static readonly object _lock = new();
     private static readonly string _folder = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "AumoDesktop");
-    private static readonly string _filePath = Path.Combine(_folder, "settings.json");
+        AppFolderName);
+    private static readonly string _filePath = Path.Combine(_folder, SettingsFileName);
 
     private static Dictionary<string, string>? _cache;
+
+    public static string FolderPath => _folder;
+    public static string FilePath => _filePath;
 
     public static string? GetString(string key)
     {
@@ -40,8 +46,22 @@ public static class AppLocalSettings
         lock (_lock)
         {
             var data = Load();
+            data.TryGetValue(key, out var previousValue);
+            bool existed = data.ContainsKey(key);
+
             data[key] = value;
-            Save(data);
+
+            if (!Save(data))
+            {
+                if (existed && previousValue is not null)
+                {
+                    data[key] = previousValue;
+                }
+                else
+                {
+                    data.Remove(key);
+                }
+            }
         }
     }
 
@@ -52,9 +72,16 @@ public static class AppLocalSettings
         lock (_lock)
         {
             var data = Load();
-            if (data.Remove(key))
+            if (!data.TryGetValue(key, out var previousValue))
             {
-                Save(data);
+                return;
+            }
+
+            data.Remove(key);
+
+            if (!Save(data))
+            {
+                data[key] = previousValue;
             }
         }
     }
@@ -72,29 +99,32 @@ public static class AppLocalSettings
             {
                 var json = File.ReadAllText(_filePath);
                 _cache = JsonSerializer.Deserialize<Dictionary<string, string>>(json)
-                         ?? new Dictionary<string, string>();
+                         ?? new Dictionary<string, string>(StringComparer.Ordinal);
                 return _cache;
             }
         }
-        catch
+        catch (Exception ex)
         {
-            // File rusak atau tidak terbaca: mulai dari pengaturan kosong
+            AppLogger.Error(SourceContext, $"Gagal membaca settings.json dari '{_filePath}'.", ex);
         }
 
-        _cache = new Dictionary<string, string>();
+        _cache = new Dictionary<string, string>(StringComparer.Ordinal);
         return _cache;
     }
 
-    private static void Save(Dictionary<string, string> data)
+    private static bool Save(Dictionary<string, string> data)
     {
         try
         {
             Directory.CreateDirectory(_folder);
-            File.WriteAllText(_filePath, JsonSerializer.Serialize(data));
+            var json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(_filePath, json);
+            return true;
         }
-        catch
+        catch (Exception ex)
         {
-            // Gagal menulis tidak boleh membuat aplikasi crash
+            AppLogger.Error(SourceContext, $"Gagal menyimpan settings.json ke '{_filePath}'.", ex);
+            return false;
         }
     }
 }
