@@ -16,6 +16,8 @@ namespace AumoDekstop;
 //   MainWindow.Commands.cs    -> aksi tombol ribbon
 public sealed partial class MainWindow : Window
 {
+    private const string LogContext = "MainWindow";
+
     private bool _hasCheckedUpdate;
     private bool _isHandlingSessionExpired;
     private readonly UpdateCoordinator _updates;
@@ -52,7 +54,9 @@ public sealed partial class MainWindow : Window
 
     private void MainWindow_Closed(object sender, WindowEventArgs args)
     {
+        AppLogger.Info("MainWindow ditutup, melakukan flush log.", LogContext);
         _tokenStore.SessionExpired -= TokenStore_SessionExpired;
+        AppLogger.FlushAndClose();
     }
 
     private void TokenStore_SessionExpired(object? sender, EventArgs e)
@@ -69,6 +73,7 @@ public sealed partial class MainWindow : Window
             try
             {
                 const string message = "Sesi berakhir, silakan masuk kembali.";
+                AppLogger.Warn("TokenStore SessionExpired terpicu; membersihkan sesi dan mengarahkan ke Login.", LogContext);
                 _auth.ClearSession();
                 SessionStorageService.ClearSession();
                 ShowLogin(message);
@@ -90,15 +95,19 @@ public sealed partial class MainWindow : Window
 
         _hasCheckedUpdate = true;
 
+        AppLogger.Info("Memulai pemulihan sesi saat startup.", LogContext);
         SetStatus("● Memulihkan sesi...");
+
         var (isRestored, errorMessage) = await _auth.RestoreSessionAsync();
 
         if (isRestored)
         {
+            AppLogger.Info("Pemulihan sesi berhasil, masuk ke aplikasi.", LogContext);
             EnterApp();
         }
         else
         {
+            AppLogger.Warn($"Pemulihan sesi gagal (isRestored=false). Error={errorMessage ?? "<none>"}", LogContext);
             ShowLogin(errorMessage);
         }
 

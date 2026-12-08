@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using AumoDekstop.Services;
 using Windows.Security.Credentials;
 
@@ -27,17 +26,24 @@ public static class SessionStorageService
             {
                 var vault = new PasswordVault();
                 vault.Add(new PasswordCredential(VaultResourceName, safeUserName, authToken));
-                AppLogger.Info("SessionStorage", $"SaveSession: rememberMe=true, user={safeUserName}, tokenLen={authToken.Length}, vaultSaved=true");
+                AppLogger.Info(
+                    "SessionStorage",
+                    $"SaveSession: rememberMe=true, user={safeUserName}, tokenLen={authToken.Length}, vaultSaved=true");
             }
             catch (Exception ex)
             {
-                AppLogger.Error("SessionStorage", $"SaveSession: gagal menyimpan ke PasswordVault untuk user={safeUserName}", ex);
+                AppLogger.Error(
+                    "SessionStorage",
+                    $"SaveSession: gagal menyimpan ke PasswordVault untuk user={safeUserName}",
+                    ex);
             }
         }
         else
         {
             AppLocalSettings.Remove(SavedEmailKey);
-            AppLogger.Info("SessionStorage", $"SaveSession: rememberMe={rememberMe}, hasToken={!string.IsNullOrWhiteSpace(authToken)}");
+            AppLogger.Info(
+                "SessionStorage",
+                $"SaveSession: rememberMe={rememberMe}, hasToken={!string.IsNullOrWhiteSpace(authToken)}");
         }
     }
 
@@ -48,7 +54,9 @@ public static class SessionStorageService
 
         if (!isRemembered)
         {
-            AppLogger.Info("SessionStorage", $"GetSavedSession: isRemembered=false (savedEmail={savedEmail ?? "null"}) -> kembalikan null");
+            AppLogger.Info(
+                "SessionStorage",
+                $"GetSavedSession: isRemembered=false (savedEmail={savedEmail ?? "null"}) -> kembalikan null");
             return (null, null);
         }
 
@@ -56,21 +64,28 @@ public static class SessionStorageService
         {
             var vault = new PasswordVault();
             var credentials = vault.FindAllByResource(VaultResourceName);
-            var credential = credentials.FirstOrDefault();
+            var credential = credentials.Count > 0 ? credentials[0] : null;
 
             if (credential is not null)
             {
                 credential.RetrievePassword();
                 bool hasToken = !string.IsNullOrWhiteSpace(credential.Password);
-                AppLogger.Info("SessionStorage", $"GetSavedSession: isRemembered=true, vaultCount={credentials.Count}, user={credential.UserName}, hasToken={hasToken}");
+                AppLogger.Info(
+                    "SessionStorage",
+                    $"GetSavedSession: isRemembered=true, vaultCount={credentials.Count}, user={credential.UserName}, hasToken={hasToken}, tokenLen={credential.Password?.Length ?? 0}");
                 return (credential.UserName, credential.Password);
             }
 
-            AppLogger.Warn("SessionStorage", $"GetSavedSession: isRemembered=true, savedEmail={savedEmail ?? "null"}, tetapi credential di PasswordVault kosong (count={credentials.Count})");
+            AppLogger.Warn(
+                "SessionStorage",
+                $"GetSavedSession: isRemembered=true, savedEmail={savedEmail ?? "null"}, tetapi credential di PasswordVault kosong (count={credentials.Count})");
         }
         catch (Exception ex)
         {
-            AppLogger.Error("SessionStorage", $"GetSavedSession: exception saat membaca PasswordVault (savedEmail={savedEmail ?? "null"})", ex);
+            AppLogger.Error(
+                "SessionStorage",
+                $"GetSavedSession: exception saat membaca PasswordVault (savedEmail={savedEmail ?? "null"})",
+                ex);
         }
 
         return (null, null);

@@ -1,10 +1,10 @@
 using System;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Text;
-using System.Threading;
-using System.Threading.Channels;
-using System.Threading.Tasks;
+using Serilog;
+using Serilog.Events;
 
 namespace AumoDekstop.Services;
 
@@ -14,19 +14,10 @@ public static class AppLogger
     private const long MaxBytes = 200_000;
     public const string EmptyMessage = "Belum ada log.";
 
-    private static readonly object FileLock = new();
-    private static readonly Channel<LogEntry> Queue = Channel.CreateUnbounded<LogEntry>(
-        new UnboundedChannelOptions { SingleReader = true });
-
+    private static readonly object SyncLock = new();
+    private static ILogger? _logger;
     private static string? _logFilePath;
-    private static int _initialized;
-
-    private readonly record struct LogEntry(
-        DateTime Timestamp,
-        string Level,
-        string Tag,
-        string Message,
-        Exception? Exception);
+    private static bool _initialized;
 
     public static string LogFilePath => _logFilePath ?? string.Empty;
 
@@ -36,37 +27,58 @@ public static class AppLogger
     /// </summary>
     public static void Init(string? customDirectory = null)
     {
-        if (Interlocked.Exchange(ref _initialized, 1) == 1)
+        if (_initialized)
         {
             return;
         }
 
-        var baseDir = customDirectory
-            ?? Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "AumoDekstop",
-                "Logs");
+        lock (SyncLock)
+        {
+            if (_initialized)
+            {
+                return;
+            }
 
-        Directory.CreateDirectory(baseDir);
-        _logFilePath = Path.Combine(baseDir, FileName);
+            var baseDir = customDirectory
+                ?? Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "AumoDekstop",
+                    "Logs");
 
-        _ = Task.Factory.StartNew(
-            ProcessQueueAsync,
-            CancellationToken.None,
-            TaskCreationOptions.LongRunning,
-            TaskScheduler.Default);
+            Directory.CreateDirectory(baseDir);
+            _logFilePath = Path.Combine(baseDir, FileName);
+
+            _logger = new LoggerConfiguration()
+                .MinimumLevel.Debug()
+                .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+                .MinimumLevel.Override("System", LogEventLevel.Warning)
+                .WriteTo.File(
+                    path: _logFilePath,
+                    formatProvider: CultureInfo.InvariantCulture,
+                    fileSizeLimitBytes: MaxBytes,
+                    rollOnFileSizeLimit: true,
+                    retainedFileCountLimit: 3,
+                    shared: true,
+                    flushToDiskInterval: TimeSpan.FromSeconds(1),
+                    encoding: Encoding.UTF8,
+                    outputTemplate: "{NewLine}[{Timestamp:yyyy-MM-dd HH:mm:ss}] {Level:u4}/{SourceContext}: {Message:lj}{NewLine}{Exception}")
+                .CreateLogger();
+
+            Log.Logger = _logger;
+            _initialized = true;
+        }
     }
 
     public static void Info(string tag, string message)
     {
         Debug.WriteLine($"[INFO/{tag}] {message}");
-        Enqueue("INFO", tag, message, null);
+        GetLogger().Information("{Message}", message);
     }
 
     public static void Warn(string tag, string message)
     {
         Debug.WriteLine($"[WARN/{tag}] {message}");
-        Enqueue("WARN", tag, message, null);
+        GetLogger().Warning("{Message}", message);
     }
 
     public static void Error(string tag, string message, Exception? exception = null)
@@ -78,24 +90,97 @@ public static class AppLogger
         }
 
         Debug.WriteLine($"[ERROR/{tag}] {message}\n{exception}");
-        Enqueue("ERROR", tag, message, exception);
+        GetLogger().Error(exception, "{Message}", message);
     }
 
     /// <summary>
-    /// Khusus crash tak tertangani. Ditulis SINKRON di thread pemanggil
-    /// karena proses akan segera mati; penulisan lewat antrean bisa hilang.
+    /// Khusus crash tak tertangani. Di-flush sinkron di thread pemanggil
+    /// karena proses bisa segera mati.
     /// </summary>
     public static void Fatal(string tag, string message, Exception? exception = null)
     {
         Debug.WriteLine($"[FATAL/{tag}] {message}\n{exception}");
-        WriteNow(DateTime.Now, "FATAL", tag, message, exception);
+        try
+        {
+            GetLogger().Fatal(exception, "{Message}", message);
+            FlushAndClose();
+        }
+        catch
+        {
+            // Jangan biarkan logging menyebabkan crash tambahan.
+        }
+    }
+
+    public static void FlushAndClose()
+    {
+        try
+        {
+            lock (SyncLock)
+            {
+                if (_logger is IDisposable disposableLogger)
+                {
+                    disposableLogger.Dispose();
+                }
+
+                if (!string.IsNullOrEmpty(_logFilePath))
+                {
+                    var dir = Path.GetDirectoryName(_logFilePath);
+                    if (!string.IsNullOrEmpty(dir))
+                    {
+                        _logger = new LoggerConfiguration()
+                            .MinimumLevel.Debug()
+                            .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
+                            .MinimumLevel.Override("System", LogEventLevel.Warning)
+                            .WriteTo.File(
+                                path: _logFilePath,
+                                formatProvider: CultureInfo.InvariantCulture,
+                                fileSizeLimitBytes: MaxBytes,
+                                rollOnFileSizeLimit: true,
+                                retainedFileCountLimit: 3,
+                                shared: true,
+                                flushToDiskInterval: TimeSpan.FromSeconds(1),
+                                encoding: Encoding.UTF8,
+                                outputTemplate: "{NewLine}[{Timestamp:yyyy-MM-dd HH:mm:ss}] {Level:u4}/{SourceContext}: {Message:lj}{NewLine}{Exception}")
+                            .CreateLogger();
+
+                        Log.Logger = _logger;
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // Jangan biarkan logging menyebabkan crash tambahan.
+        }
+    }
+
+    public static void Shutdown()
+    {
+        try
+        {
+            lock (SyncLock)
+            {
+                if (!_initialized)
+                {
+                    return;
+                }
+
+                Log.CloseAndFlush();
+                _logger = null;
+                _initialized = false;
+            }
+        }
+        catch
+        {
+            // Jangan biarkan logging menyebabkan crash tambahan.
+        }
     }
 
     public static string Read()
     {
         try
         {
-            lock (FileLock)
+            lock (SyncLock)
             {
                 if (string.IsNullOrEmpty(_logFilePath) || !File.Exists(_logFilePath))
                 {
@@ -108,7 +193,13 @@ public static class AppLogger
                     return EmptyMessage;
                 }
 
-                return File.ReadAllText(_logFilePath, Encoding.UTF8);
+                using var stream = new FileStream(
+                    _logFilePath,
+                    FileMode.Open,
+                    FileAccess.Read,
+                    FileShare.ReadWrite);
+                using var reader = new StreamReader(stream, Encoding.UTF8);
+                return reader.ReadToEnd();
             }
         }
         catch (Exception ex)
@@ -121,11 +212,16 @@ public static class AppLogger
     {
         try
         {
-            lock (FileLock)
+            lock (SyncLock)
             {
                 if (!string.IsNullOrEmpty(_logFilePath) && File.Exists(_logFilePath))
                 {
-                    File.WriteAllText(_logFilePath, string.Empty, Encoding.UTF8);
+                    using var stream = new FileStream(
+                        _logFilePath,
+                        FileMode.OpenOrCreate,
+                        FileAccess.Write,
+                        FileShare.ReadWrite);
+                    stream.SetLength(0);
                 }
             }
         }
@@ -135,90 +231,13 @@ public static class AppLogger
         }
     }
 
-    private static void Enqueue(string level, string tag, string message, Exception? exception)
+    private static ILogger GetLogger()
     {
-        if (string.IsNullOrEmpty(_logFilePath))
+        if (!_initialized || _logger is null)
         {
             Init();
         }
 
-        Queue.Writer.TryWrite(new LogEntry(DateTime.Now, level, tag, message, exception));
-    }
-
-    private static async Task ProcessQueueAsync()
-    {
-        await foreach (var entry in Queue.Reader.ReadAllAsync())
-        {
-            WriteNow(entry.Timestamp, entry.Level, entry.Tag, entry.Message, entry.Exception);
-        }
-    }
-
-    private static void WriteNow(
-        DateTime timestamp,
-        string level,
-        string tag,
-        string message,
-        Exception? exception)
-    {
-        try
-        {
-            lock (FileLock)
-            {
-                if (string.IsNullOrEmpty(_logFilePath))
-                {
-                    return;
-                }
-
-                var time = timestamp.ToString("yyyy-MM-dd HH:mm:ss");
-                var trace = exception is not null ? $"\n{FormatException(exception)}" : string.Empty;
-
-                // Batasi ukuran berkas: buang separuh bagian lama bila melewati batas.
-                if (File.Exists(_logFilePath))
-                {
-                    var fileInfo = new FileInfo(_logFilePath);
-                    if (fileInfo.Length > MaxBytes)
-                    {
-                        var existing = File.ReadAllText(_logFilePath, Encoding.UTF8);
-                        var half = existing.Substring(existing.Length / 2);
-                        File.WriteAllText(_logFilePath, half, Encoding.UTF8);
-                    }
-                }
-
-                File.AppendAllText(
-                    _logFilePath,
-                    $"\n[{time}] {level}/{tag}: {message}{trace}\n",
-                    Encoding.UTF8);
-            }
-        }
-        catch
-        {
-            // Jangan biarkan logging menyebabkan crash tambahan.
-        }
-    }
-
-    private static string FormatException(Exception ex)
-    {
-        var sb = new StringBuilder();
-        var current = ex;
-        var depth = 0;
-
-        while (current is not null)
-        {
-            if (depth > 0)
-            {
-                sb.AppendLine($"--- Inner Exception ({depth}) ---");
-            }
-
-            sb.AppendLine($"{current.GetType().FullName}: {current.Message}");
-            if (!string.IsNullOrWhiteSpace(current.StackTrace))
-            {
-                sb.AppendLine(current.StackTrace);
-            }
-
-            current = current.InnerException;
-            depth++;
-        }
-
-        return sb.ToString().TrimEnd();
+        return _logger!.ForContext("SourceContext", "App");
     }
 }

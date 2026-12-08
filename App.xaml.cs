@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
@@ -48,6 +49,7 @@ public partial class App : Application
         {
             var diagnosticReport = FormatExceptionDiagnostics(e.Exception, e.Message);
             AppLogger.Fatal("WinUI.UnhandledException", diagnosticReport, e.Exception);
+            AppLogger.FlushAndClose();
         };
 
         // 2. Menangkap crash pada background thread / domain level
@@ -59,6 +61,11 @@ public partial class App : Application
                 : $"IsTerminating={e.IsTerminating}: {e.ExceptionObject}";
 
             AppLogger.Fatal("AppDomain.UnhandledException", diagnosticReport, ex);
+
+            if (e.IsTerminating)
+            {
+                AppLogger.FlushAndClose();
+            }
         };
 
         // 3. Menangkap exception dari Task async yang tidak di-await
@@ -78,8 +85,8 @@ public partial class App : Application
     {
         var sb = new StringBuilder();
         sb.AppendLine(string.IsNullOrWhiteSpace(fallbackMessage) ? "Unhandled Exception" : fallbackMessage);
-        sb.AppendLine($"  BaseDirectory  : {AppContext.BaseDirectory}");
-        sb.AppendLine($"  HasResourcesPri: {File.Exists(Path.Combine(AppContext.BaseDirectory, "resources.pri"))}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"  BaseDirectory  : {AppContext.BaseDirectory}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"  HasResourcesPri: {File.Exists(Path.Combine(AppContext.BaseDirectory, "resources.pri"))}");
 
         if (rootException is null)
         {
