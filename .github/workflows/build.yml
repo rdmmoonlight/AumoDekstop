@@ -1,8 +1,14 @@
-name: Build AumoDekstop (.NET 10 WinUI 3 Installer)
+name: Build AumoDesktop (.NET 10 WinUI 3 Installer)
 
 on:
-  paths:
-    - 'AumoDekstop/**'
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'AumoDesktop/**'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'AumoDesktop/**'
   workflow_dispatch:
 
 permissions:
