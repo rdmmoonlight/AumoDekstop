@@ -24,6 +24,8 @@ internal sealed class ApiResponseParser
         HttpResponseMessage response,
         CancellationToken ct)
     {
+        ArgumentNullException.ThrowIfNull(response);
+
         int statusCode = (int)response.StatusCode;
 
         if (response.IsSuccessStatusCode)
@@ -40,50 +42,75 @@ internal sealed class ApiResponseParser
 
             if (response.StatusCode == HttpStatusCode.NoContent || response.Content.Headers.ContentLength == 0)
             {
-                return new ApiResponse<T> { IsSuccess = true, StatusCode = statusCode };
+                return new ApiResponse<T>
+                {
+                    IsSuccess = true,
+                    StatusCode = statusCode
+                };
             }
 
-            var rawSuccess = await response.Content.ReadAsStringAsync(ct);
+            string rawSuccess = await response.Content.ReadAsStringAsync(ct);
             if (string.IsNullOrWhiteSpace(rawSuccess))
             {
-                return new ApiResponse<T> { IsSuccess = true, StatusCode = statusCode };
+                return new ApiResponse<T>
+                {
+                    IsSuccess = true,
+                    StatusCode = statusCode
+                };
             }
 
-            var data = JsonSerializer.Deserialize<T>(rawSuccess, _jsonOptions);
-            return new ApiResponse<T>
+            try
             {
-                IsSuccess = true,
-                StatusCode = statusCode,
-                Data = data
-            };
+                T? data = JsonSerializer.Deserialize<T>(rawSuccess, _jsonOptions);
+                return new ApiResponse<T>
+                {
+                    IsSuccess = true,
+                    StatusCode = statusCode,
+                    Data = data
+                };
+            }
+            catch (NotSupportedException ex)
+            {
+                string message = $"Metadata JSON untuk tipe '{typeof(T).FullName}' belum terdaftar di JsonSerializerOptions/AppJsonContext.";
+                AppLogger.Error("ApiService", $"Gagal mendeserialisasi respons {method} {path} (HTTP {statusCode}): {message}\n{ex}");
+
+                return new ApiResponse<T>
+                {
+                    IsSuccess = false,
+                    StatusCode = statusCode,
+                    ErrorMessage = message
+                };
+            }
+            catch (JsonException ex)
+            {
+                string snippet = rawSuccess.Length > 500 ? $"{rawSuccess[..500]}..." : rawSuccess;
+                string message = $"Format JSON tidak valid pada {method} {path} (HTTP {statusCode}).";
+                AppLogger.Error("ApiService", $"{message} Detail: {ex.Message}\nBody: {snippet}");
+
+                return new ApiResponse<T>
+                {
+                    IsSuccess = false,
+                    StatusCode = statusCode,
+                    ErrorMessage = message
+                };
+            }
         }
 
         string errorBody = await response.Content.ReadAsStringAsync(ct);
         string trimmed = errorBody.TrimStart();
 
-        var friendlyMessage = ApiErrorMapper.ExtractFriendlyErrorMessage(statusCode, response.ReasonPhrase, trimmed);
-        var bodySnippet = trimmed.Length > 500 ? $"{trimmed[..500]}..." : trimmed;
+        string friendlyMessage = ApiErrorMapper.ExtractFriendlyErrorMessage(statusCode, response.ReasonPhrase, trimmed);
+        string bodySnippet = trimmed.Length > 500 ? $"{trimmed[..500]}..." : trimmed;
 
         AppLogger.Error(
             "ApiService",
             $"HTTP {statusCode} ({response.ReasonPhrase}) pada {method} {path} -> {friendlyMessage}" +
             (string.IsNullOrWhiteSpace(bodySnippet) ? string.Empty : $"\nBody: {bodySnippet}"));
 
-        T? errorData = default;
-        if (trimmed.StartsWith('{'))
-        {
-            try
-            {
-                errorData = JsonSerializer.Deserialize<T>(errorBody, _jsonOptions);
-            }
-            catch (JsonException) { }
-        }
-
         return new ApiResponse<T>
         {
             IsSuccess = false,
             StatusCode = statusCode,
-            Data = errorData,
             ErrorMessage = friendlyMessage
         };
     }
