@@ -137,18 +137,20 @@ jobs:
           Write-Host "appsettings.json berhasil di-inject Google Client ID."
 
       - name: Build & Publish Application (Native AOT)
+        working-directory: AumoDesktop
         shell: pwsh
         env:
           Configuration: ${{ matrix.configuration }}
         run: |
           $ErrorActionPreference = "Stop"
 
-          $publishDir = Join-Path (Get-Location) "publish"
+          $repoRoot = (Get-Location).Parent.FullName
+          $publishDir = Join-Path $repoRoot "publish"
           if (Test-Path $publishDir) {
             Remove-Item $publishDir -Recurse -Force
           }
 
-          dotnet publish $env:Project_Path `
+          dotnet publish "AumoDesktop.csproj" `
             -c $env:Configuration `
             -r win-x64 `
             -p:Platform=x64 `
@@ -165,7 +167,7 @@ jobs:
             Copy-Item "./appsettings.json" (Join-Path $publishDir "appsettings.json") -Force
           }
 
-          # Salin *.pri (AumoDesktop.pri / resources.pri) sebagai resources.pri ke folder publish
+          # Salin *.pri (AumoDesktop.pri / resources.pri) sebagai resources.pri ke folder publish jika belum ada
           if (-not (Test-Path (Join-Path $publishDir "resources.pri"))) {
             $priFile = Get-ChildItem -Path "bin", "obj" -Filter "*.pri" -Recurse -ErrorAction SilentlyContinue |
                        Where-Object { $_.Name -eq "resources.pri" -or $_.Name -eq "AumoDesktop.pri" } |
@@ -199,7 +201,7 @@ jobs:
 
           # Gagalkan CI jika resources.pri tetap belum ada agar tidak merilis installer yang crash
           if (-not (Test-Path (Join-Path $publishDir "resources.pri"))) {
-            Write-Host "Daftar *.pri yang ditemukan di bin/obj:"
+            Write-Host "Daftar *.pri yang ditemukan di AumoDesktop/bin dan AumoDesktop/obj:"
             Get-ChildItem -Path "bin", "obj" -Filter "*.pri" -Recurse -ErrorAction SilentlyContinue | ForEach-Object { Write-Host $_.FullName }
             throw "FATAL: File .pri tidak ditemukan di bin maupun obj!"
           }
