@@ -257,7 +257,20 @@ jobs:
           $ErrorActionPreference = "Stop"
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 
-          & $iscc "/DMyAppVersion=$env:APP_VERSION" "/DMyAppNumericVersion=$env:ASSEMBLY_VERSION" "setup.iss"
+          $issPath = if (Test-Path "./setup.iss") {
+            "./setup.iss"
+          } elseif (Test-Path "./AumoDesktop/setup.iss") {
+            "./AumoDesktop/setup.iss"
+          } else {
+            Get-ChildItem -Filter "*.iss" -Recurse | Select-Object -First 1 -ExpandProperty FullName
+          }
+
+          if (-not $issPath) {
+            throw "File .iss tidak ditemukan di repositori."
+          }
+
+          Write-Host "Mengompilasi skrip Inno Setup: $issPath"
+          & $iscc "/DMyAppVersion=$env:APP_VERSION" "/DMyAppNumericVersion=$env:ASSEMBLY_VERSION" $issPath
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
           Get-ChildItem ./OutputInstaller
