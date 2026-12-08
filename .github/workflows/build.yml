@@ -144,8 +144,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          $repoRoot = (Get-Location).Parent.FullName
-          $publishDir = Join-Path $repoRoot "publish"
+          $publishDir = Join-Path (Split-Path $PWD.Path -Parent) "publish"
           if (Test-Path $publishDir) {
             Remove-Item $publishDir -Recurse -Force
           }
