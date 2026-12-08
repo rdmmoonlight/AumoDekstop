@@ -22,8 +22,8 @@ jobs:
     runs-on: windows-latest
 
     env:
-      Project_Path: AumoDekstop/AumoDekstop.csproj
-
+      Project_Path: AumoDesktop/AumoDesktop.csproj
+      
     steps:
       - name: Checkout
         uses: actions/checkout@v4
