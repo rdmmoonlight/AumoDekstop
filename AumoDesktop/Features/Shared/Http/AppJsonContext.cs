@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using AumoDesktop.Features.Auth.Models;
 
@@ -6,6 +7,7 @@ namespace AumoDesktop.Features.Shared.Http;
 [JsonSourceGenerationOptions(
     PropertyNameCaseInsensitive = true,
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
+[JsonSerializable(typeof(JsonElement))]
 [JsonSerializable(typeof(LoginRequest))]
 [JsonSerializable(typeof(GoogleLoginRequest))]
 [JsonSerializable(typeof(AuthResponse))]
