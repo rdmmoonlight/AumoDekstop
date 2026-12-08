@@ -31,12 +31,18 @@ public class AuthService : IAuthService
         {
             if (string.IsNullOrWhiteSpace(authData.Token))
             {
+                AppLogger.Warn("AuthService.Login", "Login sukses tapi token dari server kosong.");
                 return new AuthResponse(false, "Server tidak mengirim token");
             }
 
             ApplyToken(authData.Token);
             SessionStorageService.SaveSession(request.Email, authData.Token, request.RememberMe);
             CachedProfile = null;
+
+            var (_, verifyToken) = SessionStorageService.GetSavedSession();
+            AppLogger.Info(
+                "AuthService.Login",
+                $"Login selesai. RememberMe={request.RememberMe}, TokenTersimpan={!string.IsNullOrWhiteSpace(verifyToken)}");
         }
 
         return ToAuthResponse(response);
@@ -50,12 +56,18 @@ public class AuthService : IAuthService
         {
             if (string.IsNullOrWhiteSpace(authData.Token))
             {
+                AppLogger.Warn("AuthService.GoogleLogin", "Google login sukses tapi token dari server kosong.");
                 return new AuthResponse(false, "Server tidak mengirim token");
             }
 
             ApplyToken(authData.Token);
             SessionStorageService.SaveSession(authData.UserId ?? "google-user", authData.Token, true);
             CachedProfile = null;
+
+            var (_, verifyToken) = SessionStorageService.GetSavedSession();
+            AppLogger.Info(
+                "AuthService.GoogleLogin",
+                $"Google login selesai. RememberMe=True, TokenTersimpan={!string.IsNullOrWhiteSpace(verifyToken)}");
         }
 
         return ToAuthResponse(response);
@@ -63,12 +75,17 @@ public class AuthService : IAuthService
 
     public async Task<(bool IsRestored, string? ErrorMessage)> RestoreSessionAsync(CancellationToken ct = default)
     {
+        AppLogger.Info("AuthService.RestoreSession", "Memulai pemulihan sesi...");
+
         // 1. GetSavedSession(). Bila kosong -> kembalikan false
-        var (_, savedToken) = SessionStorageService.GetSavedSession();
+        var (savedEmail, savedToken) = SessionStorageService.GetSavedSession();
         if (string.IsNullOrWhiteSpace(savedToken))
         {
+            AppLogger.Warn("AuthService.RestoreSession", $"Token tersimpan kosong (Email={savedEmail ?? "<null>"}). Batal restore.");
             return (false, null);
         }
+
+        AppLogger.Info("AuthService.RestoreSession", $"Token ditemukan (panjang={savedToken.Length}). Memanggil GET api/v1/auth/me...");
 
         // 2. ITokenStore.Set(token)
         ApplyToken(savedToken);
@@ -80,12 +97,14 @@ public class AuthService : IAuthService
         if (response.IsSuccess && response.Data is { Success: true, Data: not null } profileRes)
         {
             CachedProfile = profileRes.Data;
+            AppLogger.Info("AuthService.RestoreSession", "Sesi berhasil dipulihkan (200 OK).");
             return (true, null);
         }
 
         // 4. Bila 401 -> ClearSession() dan SessionStorageService.ClearSession(), kembalikan false
         if (response.StatusCode == 401)
         {
+            AppLogger.Warn("AuthService.RestoreSession", "Server mengembalikan 401 Unauthorized. Membersihkan sesi tersimpan.");
             ClearSession();
             SessionStorageService.ClearSession();
             return (false, null);
@@ -94,8 +113,13 @@ public class AuthService : IAuthService
         // 5. Bila galat jaringan (status 0) -> pertahankan token, kembalikan false + pesan
         if (response.StatusCode == 0)
         {
+            AppLogger.Warn("AuthService.RestoreSession", $"Galat jaringan (StatusCode=0): {response.ErrorMessage}");
             return (false, "Server belum dapat dihubungi");
         }
+
+        AppLogger.Warn(
+            "AuthService.RestoreSession",
+            $"Gagal memulihkan sesi. StatusCode={response.StatusCode}, IsSuccess={response.IsSuccess}, DataSuccess={response.Data?.Success}, Error={response.ErrorMessage}");
 
         return (false, response.ErrorMessage);
     }
