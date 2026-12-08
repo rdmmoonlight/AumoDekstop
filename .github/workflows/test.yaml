@@ -1,0 +1,35 @@
+name: .NET Desktop Tests
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'AumoDekstop.Tests/**'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'AumoDekstop.Tests/**'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          # Sesuaikan versi SDK dengan TargetFramework project kamu (misal 8.0.x atau 9.0.x)
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore AumoDekstop.Tests
+
+      - name: Build
+        run: dotnet build AumoDekstop.Tests --configuration Release --no-restore
+
+      - name: Run Tests
+        run: dotnet test AumoDekstop.Tests --configuration Release --no-build --verbosity normal
