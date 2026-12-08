@@ -1,4 +1,3 @@
-
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -20,10 +19,19 @@ public sealed class UpdateInfo
     public string FileName { get; set; } = string.Empty;
 }
 
+[JsonSerializable(typeof(GitHubRelease[]))]
+[JsonSerializable(typeof(GitHubRelease))]
+[JsonSerializable(typeof(GitHubAsset[]))]
+[JsonSerializable(typeof(GitHubAsset))]
+internal partial class GitHubUpdateJsonContext : JsonSerializerContext
+{
+}
+
 public class GitHubUpdateService
 {
     private const string RepoOwner = "rdmmoonlight";
     private const string RepoName = "AumoDesktopApp";
+    private const string SourceContext = "GitHubUpdateService";
 
     private static readonly HttpClient _httpClient = new()
     {
@@ -54,7 +62,7 @@ public class GitHubUpdateService
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[AutoUpdate] Gagal menghapus file .old: {ex.Message}");
+            AppLogger.Warn(SourceContext, $"Gagal menghapus file .old: {ex.Message}");
         }
     }
 
@@ -80,14 +88,17 @@ public class GitHubUpdateService
         try
         {
             string apiUrl = $"https://api.github.com/repos/{RepoOwner}/{RepoName}/releases?per_page=15";
-            var response = await _httpClient.GetAsync(apiUrl);
+            using var response = await _httpClient.GetAsync(apiUrl);
             response.EnsureSuccessStatusCode();
 
             var json = await response.Content.ReadAsStringAsync();
-            var releases = JsonSerializer.Deserialize<GitHubRelease[]>(json);
+            var releases = JsonSerializer.Deserialize(
+                json,
+                GitHubUpdateJsonContext.Default.GitHubReleaseArray);
 
-            if (releases == null || releases.Length == 0)
+            if (releases is null || releases.Length == 0)
             {
+                AppLogger.Info(SourceContext, "Tidak ada rilis ditemukan di GitHub Releases.");
                 return null;
             }
 
@@ -97,8 +108,9 @@ public class GitHubUpdateService
                 !r.Prerelease &&
                 r.TagName.EndsWith(".PC", StringComparison.OrdinalIgnoreCase));
 
-            if (latestPcRelease == null)
+            if (latestPcRelease is null)
             {
+                AppLogger.Info(SourceContext, "Tidak ada rilis publik berakhiran .PC yang ditemukan.");
                 return null;
             }
 
@@ -107,13 +119,17 @@ public class GitHubUpdateService
 
             if (latestVersion > currentVersion)
             {
-                // Cari file installer (Setup_*.exe) pada aset rilis
+                // Cari file installer (Setup*.exe) pada aset rilis
                 var portableAsset = latestPcRelease.Assets.FirstOrDefault(a =>
                     a.Name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) &&
                     a.Name.StartsWith("Setup", StringComparison.OrdinalIgnoreCase));
 
-                if (portableAsset != null)
+                if (portableAsset is not null)
                 {
+                    AppLogger.Info(
+                        SourceContext,
+                        $"Update tersedia: {latestPcRelease.TagName} (aset: {portableAsset.Name}).");
+
                     return new UpdateInfo
                     {
                         VersionTag = latestPcRelease.TagName,
@@ -122,11 +138,15 @@ public class GitHubUpdateService
                         FileName = portableAsset.Name
                     };
                 }
+
+                AppLogger.Warn(
+                    SourceContext,
+                    $"Rilis {latestPcRelease.TagName} lebih baru, tetapi aset Setup*.exe tidak ditemukan.");
             }
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"[AutoUpdate] Gagal mengecek update: {ex.Message}");
+            AppLogger.Error(SourceContext, "Gagal mengecek update dari GitHub Releases.", ex);
         }
 
         return null;
@@ -180,13 +200,17 @@ public class GitHubUpdateService
             }
             catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
             {
+                AppLogger.Warn(SourceContext, "Pemasangan dibatalkan: izin Administrator tidak diberikan.");
                 throw new InvalidOperationException("Pemasangan dibatalkan: izin Administrator tidak diberikan.");
             }
 
+            AppLogger.FlushAndClose();
             Environment.Exit(0);
         }
-        catch
+        catch (Exception ex)
         {
+            AppLogger.Error(SourceContext, $"Gagal mengunduh atau menjalankan installer '{update.FileName}'.", ex);
+
             // Bersihkan installer yang gagal/korup
             if (File.Exists(installerPath))
             {
@@ -209,7 +233,7 @@ public class GitHubUpdateService
     }
 
     // Model JSON GitHub API
-    private sealed class GitHubRelease
+    internal sealed class GitHubRelease
     {
         [JsonPropertyName("tag_name")]
         public string TagName { get; set; } = string.Empty;
@@ -227,7 +251,7 @@ public class GitHubUpdateService
         public GitHubAsset[] Assets { get; set; } = [];
     }
 
-    private sealed class GitHubAsset
+    internal sealed class GitHubAsset
     {
         [JsonPropertyName("name")]
         public string Name { get; set; } = string.Empty;
