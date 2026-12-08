@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace AumoDekstop.Features.Reports.TrialBalances.Models;
+namespace AumoDesktop.Features.Reports.TrialBalances.Models;
 
 public enum TrialBalanceType
 {

@@ -1,9 +1,9 @@
 {
   "profiles": {
-    "AumoDekstop (Package)": {
+    "AumoDesktop (Package)": {
       "commandName": "MsixPackage"
     },
-    "AumoDekstop (Unpackaged)": {
+    "AumoDesktop (Unpackaged)": {
       "commandName": "Project"
     }
   }

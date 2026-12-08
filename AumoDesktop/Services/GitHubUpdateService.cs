@@ -10,7 +10,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
-namespace AumoDekstop.Services;
+namespace AumoDesktop.Services;
 
 public sealed class UpdateInfo
 {
@@ -23,14 +23,14 @@ public sealed class UpdateInfo
 public class GitHubUpdateService
 {
     private const string RepoOwner = "rdmmoonlight";
-    private const string RepoName = "AumoDekstop";
+    private const string RepoName = "AumoDesktop";
 
     private static readonly HttpClient _httpClient = new()
     {
         DefaultRequestHeaders =
         {
             // GitHub API wajib menyertakan User-Agent
-            { "User-Agent", "AumoDekstop-Installer-Updater" }
+            { "User-Agent", "AumoDesktop-Installer-Updater" }
         }
     };
 

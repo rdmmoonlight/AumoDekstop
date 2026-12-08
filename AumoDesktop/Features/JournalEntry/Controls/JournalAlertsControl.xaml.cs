@@ -4,7 +4,7 @@ using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.JournalEntry;
+namespace AumoDesktop.Features.JournalEntry;
 
 public sealed partial class JournalAlertsControl : UserControl, INotifyPropertyChanged
 {

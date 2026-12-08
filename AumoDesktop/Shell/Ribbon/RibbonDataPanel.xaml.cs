@@ -2,7 +2,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Shell.Ribbon;
+namespace AumoDesktop.Shell.Ribbon;
 
 public sealed partial class RibbonDataPanel : UserControl
 {

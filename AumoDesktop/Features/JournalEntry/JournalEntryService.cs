@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.JournalEntry.Messages;
-using AumoDekstop.Features.JournalEntry.Models;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Features.JournalEntry.Messages;
+using AumoDesktop.Features.JournalEntry.Models;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
 using CommunityToolkit.Mvvm.Messaging;
 
-namespace AumoDekstop.Features.JournalEntry.Services;
+namespace AumoDesktop.Features.JournalEntry.Services;
 
 public interface IJournalEntryService
 {

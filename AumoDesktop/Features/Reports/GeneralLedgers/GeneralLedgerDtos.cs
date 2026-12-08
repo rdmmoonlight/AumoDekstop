@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace AumoDekstop.Features.Reports.GeneralLedgers;
+namespace AumoDesktop.Features.Reports.GeneralLedgers;
 
 public class GetGeneralLedgerPermanentResponse
 {

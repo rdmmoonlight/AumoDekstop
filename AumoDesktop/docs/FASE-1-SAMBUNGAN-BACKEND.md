@@ -32,7 +32,7 @@ Folder `Features/Shared` belum ada di repo. Buat sekarang. Isi komponen UI menyu
 - [x] Buat `ITokenStore`:
 
 ```csharp
-namespace AumoDekstop.Features.Shared.Http;
+namespace AumoDesktop.Features.Shared.Http;
 
 public interface ITokenStore
 {
@@ -110,7 +110,7 @@ services.AddHttpClient("AumoApi", client =>
 - [x] Ubah `LoginRequest` menjadi `class` (aturan migrasi):
 
 ```csharp
-namespace AumoDekstop.Features.Auth.Models;
+namespace AumoDesktop.Features.Auth.Models;
 
 using System.Text.Json.Serialization;
 

@@ -2,9 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AumoDekstop.Features.Reports.TrialBalances.Models;
+using AumoDesktop.Features.Reports.TrialBalances.Models;
 
-namespace AumoDekstop.Features.Reports.TrialBalances.Helpers;
+namespace AumoDesktop.Features.Reports.TrialBalances.Helpers;
 
 public static class TrialBalanceNormalizer
 {

@@ -49,7 +49,7 @@ Features/Shared/
 
 Aturan:
 
-- Namespace `AumoDekstop.Features.Shared.<Subfolder>`, ditulis paling atas.
+- Namespace `AumoDesktop.Features.Shared.<Subfolder>`, ditulis paling atas.
 - `Features/Shared` tidak boleh merujuk `Features/<fitur>` mana pun (K5).
 - Model berupa `class` dengan `{ get; set; }`.
 - Warna memakai `ThemeResource` dari `Styles/AppColors.xaml`. Tidak ada palet lokal di dalam kontrol.
@@ -108,7 +108,7 @@ Urutan dari risiko terendah. Satu langkah = satu commit. Setiap langkah dua taha
 ### 2.8 Pembersihan akhir
 
 - [ ] `grep -rn "NoPeriodCardControl\|NoPeriodState\|LoadingStateControl\|ErrorAlertControl\|BalanceAlertControl\|PeriodsAlertsControl\|JournalAlertsControl\|DeleteAccountDialog\|DeleteEntryDialog\|FinancialStatementFormatter\|TrialBalanceFormatter\|PeriodFormatter" --include=*.cs --include=*.xaml .` tidak menemukan apa pun.
-- [ ] `grep -rn "using AumoDekstop.Features\." Features/Shared` tidak menemukan referensi ke fitur lain (K5).
+- [ ] `grep -rn "using AumoDesktop.Features\." Features/Shared` tidak menemukan referensi ke fitur lain (K5).
 - [ ] Setiap `DataTemplate` berpemakai `{x:Bind}` memiliki `x:DataType`.
 
 ## Pemetaan Lama → Baru

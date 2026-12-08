@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
-using AumoDekstop.Features.JournalEntries.Helpers;
-using AumoDekstop.Features.Periods.Helpers;
-using AumoDekstop.Features.Reports.FinancialStatements.Helpers;
-using AumoDekstop.Features.Reports.TrialBalances.Helpers;
-using AumoDekstop.Features.Shared.Formatting;
+using AumoDesktop.Features.JournalEntries.Helpers;
+using AumoDesktop.Features.Periods.Helpers;
+using AumoDesktop.Features.Reports.FinancialStatements.Helpers;
+using AumoDesktop.Features.Reports.TrialBalances.Helpers;
+using AumoDesktop.Features.Shared.Formatting;
 using FluentAssertions;
 using Xunit;
 
-namespace AumoDekstop.Tests.Shared.Helpers;
+namespace AumoDesktop.Tests.Shared.Helpers;
 
 public class FormatterCompatibilityTests
 {

@@ -1,28 +1,28 @@
 <UserControl
-    x:Class="AumoDekstop.Features.Reports.Journals.GeneralJournalTable"
+    x:Class="AumoDesktop.Features.Reports.Journals.GeneralJournalTable"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:AumoDekstop.Features.Reports.Journals"
+    xmlns:local="using:AumoDesktop.Features.Reports.Journals"
     mc:Ignorable="d"
     x:Name="RootControl">
 
     <UserControl.Resources>
         <!-- Template 1: Header Tanggal (v-if="item.showHeader") -->
         <DataTemplate x:Key="DateHeaderTemplate"
-                x:DataType="local:FlatJournalRowItem">
+                      x:DataType="local:FlatJournalRowItem">
             <Border
                 Background="{ThemeResource SubtleFillColorSecondaryBrush}"
                 BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                 BorderThickness="0,1,0,1"
                 Padding="16,6">
                 <StackPanel Orientation="Horizontal"
-                        Spacing="6"
-                        VerticalAlignment="Center">
+                            Spacing="6"
+                            VerticalAlignment="Center">
                     <FontIcon Glyph="&#xE787;"
-                            FontSize="13"
-                            Foreground="#F59E0B"/>
+                              FontSize="13"
+                              Foreground="#F59E0B"/>
                     <TextBlock
                         Text="{x:Bind FormattedDate}"
                         FontSize="12"
@@ -34,7 +34,7 @@
 
         <!-- Template 2: Baris Detail Jurnal -->
         <DataTemplate x:Key="JournalLineTemplate"
-                x:DataType="local:FlatJournalRowItem">
+                      x:DataType="local:FlatJournalRowItem">
             <Grid
                 MinHeight="40"
                 Padding="0,8"
@@ -50,8 +50,8 @@
 
                 <!-- Kolom 1: No. Transaksi + Tooltip Waktu + Tombol Edit/Delete -->
                 <Grid Grid.Column="0"
-                        Padding="16,0,8,0"
-                        Visibility="{x:Bind FirstLineVisibility}">
+                      Padding="16,0,8,0"
+                      Visibility="{x:Bind FirstLineVisibility}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
@@ -83,7 +83,7 @@
                             <ToolTip>
                                 <StackPanel Spacing="2">
                                     <TextBlock Text="{x:Bind CreatedAtText}"
-                                            FontSize="12"/>
+                                               FontSize="12"/>
                                     <TextBlock
                                         Text="{x:Bind UpdatedAtText}"
                                         Visibility="{x:Bind UpdatedAtVisibility}"
@@ -110,7 +110,7 @@
                             Click="OnEditClicked"
                             ToolTipService.ToolTip="Edit">
                             <FontIcon Glyph="&#xE70F;"
-                                    FontSize="12"/>
+                                      FontSize="12"/>
                         </Button>
                         <Button
                             Width="24"
@@ -124,7 +124,7 @@
                             Click="OnDeleteClicked"
                             ToolTipService.ToolTip="Hapus">
                             <FontIcon Glyph="&#xE74D;"
-                                    FontSize="12"/>
+                                      FontSize="12"/>
                         </Button>
                     </StackPanel>
                 </Grid>
@@ -198,7 +198,7 @@
 
         <!-- Style agar item ListView rata penuh tanpa margin bawaan -->
         <Style x:Key="FullWidthListViewItemStyle"
-                TargetType="ListViewItem">
+               TargetType="ListViewItem">
             <Setter Property="HorizontalContentAlignment"
                     Value="Stretch"/>
             <Setter Property="Padding"
@@ -228,41 +228,41 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBlock Grid.Column="0"
-                        Text="NO. TRANSAKSI"
-                        FontSize="11"
-                        FontWeight="SemiBold"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Padding="16,0,0,0"/>
+                           Text="NO. TRANSAKSI"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           Padding="16,0,0,0"/>
                 <TextBlock Grid.Column="1"
-                        Text="ACCOUNT"
-                        FontSize="11"
-                        FontWeight="SemiBold"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                           Text="ACCOUNT"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                 <TextBlock Grid.Column="2"
-                        Text="DESCRIPTION"
-                        FontSize="11"
-                        FontWeight="SemiBold"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                           Text="DESCRIPTION"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                 <TextBlock Grid.Column="3"
-                        Text="REF #"
-                        FontSize="11"
-                        FontWeight="SemiBold"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        TextAlignment="Center"/>
+                           Text="REF #"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           TextAlignment="Center"/>
                 <TextBlock Grid.Column="4"
-                        Text="DEBIT"
-                        FontSize="11"
-                        FontWeight="SemiBold"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        TextAlignment="Right"
-                        Padding="0,0,8,0"/>
+                           Text="DEBIT"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           TextAlignment="Right"
+                           Padding="0,0,8,0"/>
                 <TextBlock Grid.Column="5"
-                        Text="CREDIT"
-                        FontSize="11"
-                        FontWeight="SemiBold"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        TextAlignment="Right"
-                        Padding="0,0,16,0"/>
+                           Text="CREDIT"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           TextAlignment="Right"
+                           Padding="0,0,16,0"/>
             </Grid>
         </Border>
 

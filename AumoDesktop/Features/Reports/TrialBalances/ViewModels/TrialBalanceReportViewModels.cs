@@ -4,12 +4,12 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Reports.TrialBalances.Models;
-using AumoDekstop.Features.Reports.TrialBalances.Services;
+using AumoDesktop.Features.Reports.TrialBalances.Models;
+using AumoDesktop.Features.Reports.TrialBalances.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace AumoDekstop.Features.Reports.TrialBalances.ViewModels;
+namespace AumoDesktop.Features.Reports.TrialBalances.ViewModels;
 
 public abstract partial class TrialBalanceReportViewModelBase : ObservableObject
 {

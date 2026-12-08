@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.ChartOfAccounts.Dialogs;
+namespace AumoDesktop.Features.ChartOfAccounts.Dialogs;
 
 public sealed partial class AccountFormDialog : ContentDialog
 {

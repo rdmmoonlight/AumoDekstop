@@ -1,8 +1,8 @@
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Auth.Models;
+using AumoDesktop.Features.Auth.Models;
 
-namespace AumoDekstop.Features.Auth.Services;
+namespace AumoDesktop.Features.Auth.Services;
 
 public interface IAuthService
 {

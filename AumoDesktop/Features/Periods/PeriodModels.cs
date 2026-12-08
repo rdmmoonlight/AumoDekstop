@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
-using AumoDekstop.Features.Periods.Helpers;
+using AumoDesktop.Features.Periods.Helpers;
 
-namespace AumoDekstop.Features.Periods.Models;
+namespace AumoDesktop.Features.Periods.Models;
 
 public partial class PeriodItem : INotifyPropertyChanged
 {

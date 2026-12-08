@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace AumoDekstop.Features.Shared.Formatting;
+namespace AumoDesktop.Features.Shared.Formatting;
 
 public static class NumberFormatter
 {

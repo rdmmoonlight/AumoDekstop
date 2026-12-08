@@ -1,16 +1,16 @@
 using System;
 using System.Threading.Tasks;
-using AumoDekstop.Features.ChartOfAccounts.Views;
-using AumoDekstop.Features.Periods.Dialogs;
-using AumoDekstop.Features.Periods.Views;
-using AumoDekstop.Features.Reports.FinancialStatements.Views;
-using AumoDekstop.Features.Reports.TrialBalances.Views;
-using AumoDekstop.Features.Reports.Worksheet;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
-using AumoDekstop.Shell.Ribbon;
+using AumoDesktop.Features.ChartOfAccounts.Views;
+using AumoDesktop.Features.Periods.Dialogs;
+using AumoDesktop.Features.Periods.Views;
+using AumoDesktop.Features.Reports.FinancialStatements.Views;
+using AumoDesktop.Features.Reports.TrialBalances.Views;
+using AumoDesktop.Features.Reports.Worksheet;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
+using AumoDesktop.Shell.Ribbon;
 
-namespace AumoDekstop;
+namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
@@ -192,7 +192,7 @@ public sealed partial class MainWindow
 
         var payload = new
         {
-            Client = "AumoDekstop",
+            Client = "AumoDesktop",
             Timestamp = DateTime.UtcNow
         };
 

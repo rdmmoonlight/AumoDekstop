@@ -1,7 +1,7 @@
 
 using CommunityToolkit.Mvvm.Messaging.Messages;
 
-namespace AumoDekstop.Features.JournalEntry.Messages;
+namespace AumoDesktop.Features.JournalEntry.Messages;
 /// <summary>
 /// Dikirim setelah operasi Create, Edit, atau Delete Journal Entry berhasil.
 /// ViewModel untuk Journal, Reports, dan Dashboard dapat mendengarkan pesan ini untuk refresh data.

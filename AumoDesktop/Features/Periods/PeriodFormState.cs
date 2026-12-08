@@ -1,7 +1,7 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AumoDekstop.Features.Periods.ViewModels;
+namespace AumoDesktop.Features.Periods.ViewModels;
 
 public partial class PeriodFormState : ObservableObject
 {

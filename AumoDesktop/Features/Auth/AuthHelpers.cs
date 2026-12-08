@@ -1,9 +1,9 @@
 using System.Text.Json;
-using AumoDekstop.Features.Auth.Models;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Features.Auth.Models;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
 
-namespace AumoDekstop.Features.Auth.Helpers;
+namespace AumoDesktop.Features.Auth.Helpers;
 
 public static class AuthHelpers
 {

@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace AumoDekstop.Services.Api;
+namespace AumoDesktop.Services.Api;
 
 internal static class ApiRetryPolicy
 {

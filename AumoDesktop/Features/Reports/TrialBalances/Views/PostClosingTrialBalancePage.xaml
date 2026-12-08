@@ -1,18 +1,22 @@
 <Page
-    x:Class="AumoDekstop.Features.Reports.TrialBalances.Views.PostClosingTrialBalancePage"
+    x:Class="AumoDesktop.Features.Reports.TrialBalances.Views.PostClosingTrialBalancePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:controls="using:AumoDekstop.Features.Reports.TrialBalances.Controls"
+    xmlns:controls="using:AumoDesktop.Features.Reports.TrialBalances.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
     <Page.Resources>
-        <SolidColorBrush x:Key="EmeraldHeaderBrush" Color="#10B981"/>
+        <SolidColorBrush x:Key="EmeraldHeaderBrush"
+                Color="#10B981"/>
         <!-- bg-amber-500/10 (#1AF59E0B) & border-amber-500/20 (#33F59E0B) -->
-        <SolidColorBrush x:Key="AmberAlertBackgroundBrush" Color="#1AF59E0B"/>
-        <SolidColorBrush x:Key="AmberAlertBorderBrush" Color="#33F59E0B"/>
-        <SolidColorBrush x:Key="AmberIconBrush" Color="#F59E0B"/>
+        <SolidColorBrush x:Key="AmberAlertBackgroundBrush"
+                Color="#1AF59E0B"/>
+        <SolidColorBrush x:Key="AmberAlertBorderBrush"
+                Color="#33F59E0B"/>
+        <SolidColorBrush x:Key="AmberIconBrush"
+                Color="#F59E0B"/>
     </Page.Resources>
 
     <ScrollViewer>
@@ -43,7 +47,8 @@
 
                 <!-- Page Header -->
                 <StackPanel Spacing="4">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <StackPanel Orientation="Horizontal"
+                            Spacing="8">
                         <FontIcon
                             VerticalAlignment="Center"
                             FontFamily="{ThemeResource SymbolThemeFontFamily}"
@@ -88,7 +93,8 @@
                             Foreground="{StaticResource AmberIconBrush}"
                             Glyph="&#xE946;"/>
 
-                        <StackPanel Grid.Column="1" Spacing="12">
+                        <StackPanel Grid.Column="1"
+                                Spacing="12">
                             <TextBlock
                                 FontSize="12"
                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}"
@@ -99,7 +105,8 @@
                                 Padding="12,6"
                                 HorizontalAlignment="Left"
                                 Click="NavigateToPeriodsButton_Click">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                <StackPanel Orientation="Horizontal"
+                                        Spacing="6">
                                     <FontIcon
                                         VerticalAlignment="Center"
                                         FontFamily="{ThemeResource SymbolThemeFontFamily}"

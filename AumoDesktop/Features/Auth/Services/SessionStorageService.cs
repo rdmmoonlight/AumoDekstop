@@ -1,12 +1,12 @@
 using System;
-using AumoDekstop.Services;
+using AumoDesktop.Services;
 using Windows.Security.Credentials;
 
-namespace AumoDekstop.Features.Auth.Services;
+namespace AumoDesktop.Features.Auth.Services;
 
 public static class SessionStorageService
 {
-    private const string VaultResourceName = "AumoDekstopAuthToken";
+    private const string VaultResourceName = "AumoDesktopAuthToken";
     private const string RememberMeKey = "IsRememberMe";
     private const string SavedEmailKey = "SavedUserEmail";
 

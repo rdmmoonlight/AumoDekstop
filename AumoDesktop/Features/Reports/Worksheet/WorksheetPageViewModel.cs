@@ -7,7 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 
-namespace AumoDekstop.Features.Reports.Worksheet;
+namespace AumoDesktop.Features.Reports.Worksheet;
 
 public partial class WorksheetPageViewModel : INotifyPropertyChanged
 {

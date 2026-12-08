@@ -5,7 +5,7 @@ using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace AumoDekstop.Features.Shared.Http;
+namespace AumoDesktop.Features.Shared.Http;
 
 public sealed class AuthHeaderHandler : DelegatingHandler
 {

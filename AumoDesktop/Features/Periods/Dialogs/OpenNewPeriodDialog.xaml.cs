@@ -1,10 +1,10 @@
 using System;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Periods.ViewModels;
+using AumoDesktop.Features.Periods.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.Periods.Dialogs;
+namespace AumoDesktop.Features.Periods.Dialogs;
 
 public sealed partial class OpenNewPeriodDialog : ContentDialog
 {

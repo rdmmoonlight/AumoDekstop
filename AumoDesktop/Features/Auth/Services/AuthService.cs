@@ -1,12 +1,12 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Auth.Models;
-using AumoDekstop.Features.Shared.Http;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Features.Auth.Models;
+using AumoDesktop.Features.Shared.Http;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
 
-namespace AumoDekstop.Features.Auth.Services;
+namespace AumoDesktop.Features.Auth.Services;
 
 public class AuthService : IAuthService
 {

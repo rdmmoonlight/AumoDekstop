@@ -1,13 +1,13 @@
 
 using System;
 using System.ComponentModel;
-using AumoDekstop.Features.Periods.Dialogs;
-using AumoDekstop.Features.Periods.ViewModels;
+using AumoDesktop.Features.Periods.Dialogs;
+using AumoDesktop.Features.Periods.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.Periods.Views;
+namespace AumoDesktop.Features.Periods.Views;
 
 public sealed partial class PeriodsPage : Page
 {

@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 
-namespace AumoDekstop.Features.Reports.Journals;
+namespace AumoDesktop.Features.Reports.Journals;
 
 public sealed partial class DeleteEntryDialog : ContentDialog
 {

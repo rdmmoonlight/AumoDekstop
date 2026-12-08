@@ -9,7 +9,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 
-namespace AumoDekstop.Features.Reports.GeneralLedgers.Views;
+namespace AumoDesktop.Features.Reports.GeneralLedgers.Views;
 
 public sealed partial class GeneralLedgersTemporaryPage : Page
 {

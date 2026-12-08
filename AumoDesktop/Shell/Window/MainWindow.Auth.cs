@@ -1,12 +1,12 @@
 using System;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Auth.Services;
-using AumoDekstop.Features.Auth.Views;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Features.Auth.Services;
+using AumoDesktop.Features.Auth.Views;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
 using Microsoft.UI.Xaml;
 
-namespace AumoDekstop;
+namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {

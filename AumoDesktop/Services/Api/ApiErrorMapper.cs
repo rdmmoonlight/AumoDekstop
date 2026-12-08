@@ -3,9 +3,9 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Services;
+using AumoDesktop.Services;
 
-namespace AumoDekstop.Services.Api;
+namespace AumoDesktop.Services.Api;
 
 internal static class ApiErrorMapper
 {

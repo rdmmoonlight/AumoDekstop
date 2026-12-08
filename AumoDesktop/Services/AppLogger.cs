@@ -6,7 +6,7 @@ using System.Text;
 using Serilog;
 using Serilog.Events;
 
-namespace AumoDekstop.Services;
+namespace AumoDesktop.Services;
 
 public static class AppLogger
 {
@@ -42,7 +42,7 @@ public static class AppLogger
             var baseDir = customDirectory
                 ?? Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "AumoDekstop",
+                    "AumoDesktop",
                     "Logs");
 
             Directory.CreateDirectory(baseDir);

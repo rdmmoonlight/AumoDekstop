@@ -6,7 +6,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace AumoDekstop.Features.Shared.Http;
+namespace AumoDesktop.Features.Shared.Http;
 
 public sealed class ColdStartRetryHandler : DelegatingHandler
 {

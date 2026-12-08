@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Periods.Models;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Features.Periods.Models;
+using AumoDesktop.Services.Api;
 
-namespace AumoDekstop.Features.Periods.Services;
+namespace AumoDesktop.Features.Periods.Services;
 
 public interface IPeriodsService
 {

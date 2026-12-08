@@ -1,11 +1,11 @@
 
-using AumoDekstop.Features.Periods.Views;
-using AumoDekstop.Features.Reports.FinancialStatements.ViewModels;
+using AumoDesktop.Features.Periods.Views;
+using AumoDesktop.Features.Reports.FinancialStatements.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 
-namespace AumoDekstop.Features.Reports.FinancialStatements.Views;
+namespace AumoDesktop.Features.Reports.FinancialStatements.Views;
 
 public sealed partial class IncomeStatementPage : Page
 {

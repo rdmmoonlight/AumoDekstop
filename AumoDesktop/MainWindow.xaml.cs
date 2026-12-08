@@ -1,15 +1,15 @@
 using System;
-using AumoDekstop.Features.Auth.Services;
-using AumoDekstop.Features.Auth.Views;
-using AumoDekstop.Features.Periods.Views;
-using AumoDekstop.Features.Shared.Http;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
-using AumoDekstop.Shell.Updates;
+using AumoDesktop.Features.Auth.Services;
+using AumoDesktop.Features.Auth.Views;
+using AumoDesktop.Features.Periods.Views;
+using AumoDesktop.Features.Shared.Http;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
+using AumoDesktop.Shell.Updates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 
-namespace AumoDekstop;
+namespace AumoDesktop;
 // Bagian lain dari kelas ini ada di folder Shell/Window:
 //   MainWindow.Auth.cs        -> login, masuk aplikasi, keluar
 //   MainWindow.Navigation.cs  -> perpindahan halaman & tab ribbon

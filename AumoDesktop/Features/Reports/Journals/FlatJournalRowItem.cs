@@ -8,7 +8,7 @@ using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 using Windows.UI.Text;
 
-namespace AumoDekstop.Features.Reports.Journals;
+namespace AumoDesktop.Features.Reports.Journals;
 
 public class FlatJournalRowItem
 {

@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json;
 using Windows.System;
 
-namespace AumoDekstop.Features.Auth.Services;
+namespace AumoDesktop.Features.Auth.Services;
 
 public sealed class DesktopGoogleAuthProvider : IGoogleAuthProvider
 {

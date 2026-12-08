@@ -1,7 +1,7 @@
 
 using System;
 
-namespace AumoDekstop.Features.Shared.Http;
+namespace AumoDesktop.Features.Shared.Http;
 
 public sealed class TokenStore : ITokenStore
 {

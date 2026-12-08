@@ -21,7 +21,7 @@ Features/
 Cukup minta `HttpClient` melalui constructor. Tidak perlu membuat `new HttpClient()` sendiri dan tidak perlu memasang token manual:
 
 ```csharp
-namespace AumoDekstop.Features.NamaFiturBaru.Services;
+namespace AumoDesktop.Features.NamaFiturBaru.Services;
 
 using System.Net.Http;
 using System.Net.Http.Json;

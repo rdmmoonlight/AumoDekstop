@@ -1,7 +1,7 @@
 
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Shell.Status;
+namespace AumoDesktop.Shell.Status;
 
 public sealed partial class StatusBarView : UserControl
 {

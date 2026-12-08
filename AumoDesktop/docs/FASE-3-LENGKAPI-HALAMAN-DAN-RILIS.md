@@ -6,16 +6,16 @@ Rujukan: `docs/PETA-APLIKASI-UTUH.md` (T4, T8, K6–K8, B-1, B-2).
 
 ## Halaman yang Belum Tersambung
 
-| Halaman | Kondisi di kode | Yang kurang |
-| ------- | --------------- | ----------- |
-| Buku Besar Permanen | `GeneralLedgersPermanentPage` ada | DI, ViewModel, ribbon |
-| Buku Besar Sementara | `GeneralLedgersTemporaryPage` ada | DI, ViewModel, ribbon |
-| Jurnal Umum | `GeneralJournalTable` ada | Halaman, DI, ViewModel, ribbon |
-| Jurnal Penyesuaian | Layanan ada di `JournalsReportService` | Halaman, DI, ViewModel, ribbon |
-| Jurnal Penutup | `ClosingGroupTableControl` ada | Halaman, DI, ViewModel, ribbon |
-| Input Jurnal | `JournalEntryPage` ada | Masuk navigasi (tab Data) |
-| Beranda | `MainPage` berisi teks saja | Ringkasan dari backend |
-| Pengaturan | Tab hanya menampilkan Beranda | Halaman pengaturan |
+| Halaman              | Kondisi di kode                        | Yang kurang                    |
+| -------------------- | -------------------------------------- | ------------------------------ |
+| Buku Besar Permanen  | `GeneralLedgersPermanentPage` ada      | DI, ViewModel, ribbon          |
+| Buku Besar Sementara | `GeneralLedgersTemporaryPage` ada      | DI, ViewModel, ribbon          |
+| Jurnal Umum          | `GeneralJournalTable` ada              | Halaman, DI, ViewModel, ribbon |
+| Jurnal Penyesuaian   | Layanan ada di `JournalsReportService` | Halaman, DI, ViewModel, ribbon |
+| Jurnal Penutup       | `ClosingGroupTableControl` ada         | Halaman, DI, ViewModel, ribbon |
+| Input Jurnal         | `JournalEntryPage` ada                 | Masuk navigasi (tab Data)      |
+| Beranda              | `MainPage` berisi teks saja            | Ringkasan dari backend         |
+| Pengaturan           | Tab hanya menampilkan Beranda          | Halaman pengaturan             |
 
 ## Langkah
 
@@ -36,13 +36,13 @@ Ikuti pola Trial Balances di `App.xaml.cs`. Satu halaman = satu commit.
 - [ ] Periksa `RibbonReportsPanel.xaml` dan `RibbonDataPanel.xaml`. Tambahkan tombol yang belum ada.
 - [ ] Tambahkan perintah di `MainWindow.Commands.cs` dengan pola `ShowReportPageAsync<TPage>`:
 
-| Command ID | Halaman | Tombol |
-| ---------- | ------- | ------ |
+| Command ID               | Halaman                       | Tombol  |
+| ------------------------ | ----------------------------- | ------- |
 | `GeneralLedgerPermanent` | `GeneralLedgersPermanentPage` | Reports |
 | `GeneralLedgerTemporary` | `GeneralLedgersTemporaryPage` | Reports |
-| `GeneralJournal` | `GeneralJournalPage` | Reports |
-| `AdjustingJournal` | `AdjustingJournalPage` | Reports |
-| `ClosingJournal` | `ClosingJournalPage` | Reports |
+| `GeneralJournal`         | `GeneralJournalPage`          | Reports |
+| `AdjustingJournal`       | `AdjustingJournalPage`        | Reports |
+| `ClosingJournal`         | `ClosingJournalPage`          | Reports |
 
 - [ ] Urutan menu Reports mengikuti siklus akuntansi: Jurnal Umum → Jurnal Penyesuaian → Buku Besar → Neraca Saldo → Kertas Kerja → Jurnal Penutup → Laporan Keuangan.
 - [ ] Sisipkan perintah baru di `RibbonCommand` bila diperlukan, jangan memakai string bebas.
@@ -59,12 +59,12 @@ Ubah `OnRibbonTabChanged` di `MainWindow.Navigation.cs`:
 
 Perintah `New` dan `Save` pada ribbon bekerja menurut halaman aktif:
 
-| Halaman aktif | `New` | `Save` |
-| ------------- | ----- | ------ |
-| `ChartOfAccountsPage` | Tambah akun | Tidak ada |
-| `PeriodsPage` | Buka periode baru | Tidak ada |
-| `JournalEntryPage` | Form jurnal baru | Simpan jurnal |
-| Lainnya | Nonaktif | Nonaktif |
+| Halaman aktif         | `New`             | `Save`        |
+| --------------------- | ----------------- | ------------- |
+| `ChartOfAccountsPage` | Tambah akun       | Tidak ada     |
+| `PeriodsPage`         | Buka periode baru | Tidak ada     |
+| `JournalEntryPage`    | Form jurnal baru  | Simpan jurnal |
+| Lainnya               | Nonaktif          | Nonaktif      |
 
 - [ ] Nonaktifkan tombol yang tidak berlaku pada halaman aktif. Tombol tidak boleh diam tanpa respons.
 
@@ -104,12 +104,12 @@ Backend belum memiliki endpoint ubah jurnal, hapus jurnal, dan hapus jurnal peny
 
 - [ ] `SettingsPage` dengan bagian:
 
-| Bagian | Isi | Penyimpanan |
-| ------ | --- | ----------- |
-| Tampilan | Tema Dark, Light, atau Sistem | `App.SetTheme` (sudah ada) |
-| Server | Alamat API, tombol "Uji koneksi" memanggil `api/v1/health` | `AppLocalSettings` kunci `ApiBaseUrl` |
-| Akun | Nama dan email dari `GET api/v1/auth/me`, tombol Keluar | Memori (`CachedProfile`) |
-| Pembaruan | Versi saat ini, tombol "Cek pembaruan" | `UpdateCoordinator` (sudah ada) |
+| Bagian    | Isi                                                        | Penyimpanan                           |
+| --------- | ---------------------------------------------------------- | ------------------------------------- |
+| Tampilan  | Tema Dark, Light, atau Sistem                              | `App.SetTheme` (sudah ada)            |
+| Server    | Alamat API, tombol "Uji koneksi" memanggil `api/v1/health` | `AppLocalSettings` kunci `ApiBaseUrl` |
+| Akun      | Nama dan email dari `GET api/v1/auth/me`, tombol Keluar    | Memori (`CachedProfile`)              |
+| Pembaruan | Versi saat ini, tombol "Cek pembaruan"                     | `UpdateCoordinator` (sudah ada)       |
 
 - [ ] Perubahan alamat server berlaku setelah aplikasi dibuka ulang. Tampilkan catatan itu di halaman.
 
@@ -128,33 +128,33 @@ Untuk setiap halaman di ribbon:
 
 Jalankan sekali dari awal, memakai akun uji. Catat hasil pada kolom paling kanan.
 
-| No | Langkah | Harapan | Lolos |
-| -- | ------- | ------- | ----- |
-| 1 | Login | Masuk, ribbon tampil | [ ] |
-| 2 | Periods → buka periode baru (`CreateNew`) | Periode muncul, status terbuka | [ ] |
-| 3 | Periods → pilih periode | Beranda dan laporan mengikuti periode | [ ] |
-| 4 | COA → tambah, ubah, hapus akun | Daftar akun diperbarui | [ ] |
-| 5 | Input Jurnal → simpan jurnal seimbang | Nomor transaksi terisi otomatis, jurnal tersimpan | [ ] |
-| 6 | Input Jurnal → simpan jurnal tidak seimbang | Ditolak dengan pesan dari backend | [ ] |
-| 7 | Jurnal Umum | Jurnal langkah 5 muncul | [ ] |
-| 8 | Jurnal Penyesuaian (input lalu lihat) | Muncul di daftar penyesuaian | [ ] |
-| 9 | Buku Besar Permanen dan Sementara | Saldo sesuai jurnal | [ ] |
-| 10 | Neraca Saldo: belum disesuaikan, disesuaikan | Total debit = total kredit | [ ] |
-| 11 | Kertas Kerja | Kolom dan total sesuai neraca saldo | [ ] |
-| 12 | Laporan Keuangan: laba rugi, perubahan modal, posisi keuangan, arus kas | Angka konsisten satu sama lain | [ ] |
-| 13 | Jurnal Penutup | Tampil dan hanya dapat dibaca | [ ] |
-| 14 | Periods → tutup periode | Sukses. Bila neraca saldo tidak seimbang, ditolak dengan pesan | [ ] |
-| 15 | Neraca Saldo setelah penutupan | Akun nominal bersaldo nol | [ ] |
-| 16 | Keluar, buka lagi (ingat saya aktif) | Langsung masuk | [ ] |
-| 17 | Server tidur, lalu buka halaman apa saja | Menunggu dan berhasil, tanpa error mentah | [ ] |
-| 18 | Ganti tema Dark dan Light | Semua halaman terbaca | [ ] |
+| No  | Langkah                                                                 | Harapan                                                        | Lolos |
+| --- | ----------------------------------------------------------------------- | -------------------------------------------------------------- | ----- |
+| 1   | Login                                                                   | Masuk, ribbon tampil                                           | [ ]   |
+| 2   | Periods → buka periode baru (`CreateNew`)                               | Periode muncul, status terbuka                                 | [ ]   |
+| 3   | Periods → pilih periode                                                 | Beranda dan laporan mengikuti periode                          | [ ]   |
+| 4   | COA → tambah, ubah, hapus akun                                          | Daftar akun diperbarui                                         | [ ]   |
+| 5   | Input Jurnal → simpan jurnal seimbang                                   | Nomor transaksi terisi otomatis, jurnal tersimpan              | [ ]   |
+| 6   | Input Jurnal → simpan jurnal tidak seimbang                             | Ditolak dengan pesan dari backend                              | [ ]   |
+| 7   | Jurnal Umum                                                             | Jurnal langkah 5 muncul                                        | [ ]   |
+| 8   | Jurnal Penyesuaian (input lalu lihat)                                   | Muncul di daftar penyesuaian                                   | [ ]   |
+| 9   | Buku Besar Permanen dan Sementara                                       | Saldo sesuai jurnal                                            | [ ]   |
+| 10  | Neraca Saldo: belum disesuaikan, disesuaikan                            | Total debit = total kredit                                     | [ ]   |
+| 11  | Kertas Kerja                                                            | Kolom dan total sesuai neraca saldo                            | [ ]   |
+| 12  | Laporan Keuangan: laba rugi, perubahan modal, posisi keuangan, arus kas | Angka konsisten satu sama lain                                 | [ ]   |
+| 13  | Jurnal Penutup                                                          | Tampil dan hanya dapat dibaca                                  | [ ]   |
+| 14  | Periods → tutup periode                                                 | Sukses. Bila neraca saldo tidak seimbang, ditolak dengan pesan | [ ]   |
+| 15  | Neraca Saldo setelah penutupan                                          | Akun nominal bersaldo nol                                      | [ ]   |
+| 16  | Keluar, buka lagi (ingat saya aktif)                                    | Langsung masuk                                                 | [ ]   |
+| 17  | Server tidur, lalu buka halaman apa saja                                | Menunggu dan berhasil, tanpa error mentah                      | [ ]   |
+| 18  | Ganti tema Dark dan Light                                               | Semua halaman terbaca                                          | [ ]   |
 
 ### 3.11 Rilis
 
 Workflow yang sudah ada: `.github/workflows/dotnet-desktop.yml` (manual, `workflow_dispatch`, Windows, installer Inno Setup `setup.iss`) dan `code-quality.yml`.
 
 - [ ] Jalankan `code-quality.yml`. Perbaiki semua temuan.
-- [ ] Pastikan versi yang dihasilkan workflow (CalVer `yy.M.N.PC`) terbaca oleh `GitHubUpdateService.GetCurrentVersionString()`. `AumoDekstop.csproj` masih berisi `Version` `1.0.0`. Cek apakah workflow menimpanya saat publish. Bila tidak, aplikasi akan selalu menganggap dirinya versi lama.
+- [ ] Pastikan versi yang dihasilkan workflow (CalVer `yy.M.N.PC`) terbaca oleh `GitHubUpdateService.GetCurrentVersionString()`. `AumoDesktop.csproj` masih berisi `Version` `1.0.0`. Cek apakah workflow menimpanya saat publish. Bila tidak, aplikasi akan selalu menganggap dirinya versi lama.
 - [ ] Jalankan `dotnet-desktop.yml` dan unduh installer. Pasang di mesin bersih.
 - [ ] Ulangi uji 1, 3, 16, dan 17 pada hasil instalasi.
 - [ ] Pasang versi lama, rilis versi baru, lalu cek pembaruan otomatis dari ribbon sampai aplikasi diperbarui.

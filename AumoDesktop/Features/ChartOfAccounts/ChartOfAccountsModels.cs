@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace AumoDekstop.Features.ChartOfAccounts;
+namespace AumoDesktop.Features.ChartOfAccounts;
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
 public enum AccountType

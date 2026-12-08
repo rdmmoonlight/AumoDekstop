@@ -1,12 +1,12 @@
-using AumoDekstop.Features.Auth.Helpers;
-using AumoDekstop.Features.Auth.ViewModels;
+using AumoDesktop.Features.Auth.Helpers;
+using AumoDesktop.Features.Auth.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
 using Windows.System;
 
-namespace AumoDekstop.Features.Auth.Views;
+namespace AumoDesktop.Features.Auth.Views;
 
 public sealed partial class LoginPage : Page
 {

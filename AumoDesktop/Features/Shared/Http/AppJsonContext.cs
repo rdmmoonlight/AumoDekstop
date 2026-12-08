@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using AumoDekstop.Features.Auth.Models;
+using AumoDesktop.Features.Auth.Models;
 
-namespace AumoDekstop.Features.Shared.Http;
+namespace AumoDesktop.Features.Shared.Http;
 
 [JsonSourceGenerationOptions(
     PropertyNameCaseInsensitive = true,

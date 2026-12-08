@@ -1,6 +1,6 @@
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop;
+namespace AumoDesktop;
 
 /// <summary>
 /// Halaman Beranda yang ditampilkan di dalam RootFrame pada MainWindow.

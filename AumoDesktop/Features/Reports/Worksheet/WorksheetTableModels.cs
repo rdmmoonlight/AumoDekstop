@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text.Json.Serialization;
 
-namespace AumoDekstop.Features.Reports.Worksheet;
+namespace AumoDesktop.Features.Reports.Worksheet;
 
 public static class WorksheetFormatter
 {

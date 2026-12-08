@@ -1,9 +1,9 @@
 using System.Collections.ObjectModel;
-using AumoDekstop.Features.ChartOfAccounts.Services;
+using AumoDesktop.Features.ChartOfAccounts.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace AumoDekstop.Features.ChartOfAccounts;
+namespace AumoDesktop.Features.ChartOfAccounts;
 
 public sealed partial class ChartOfAccountsViewModel : ObservableObject
 {

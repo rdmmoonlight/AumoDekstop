@@ -2,7 +2,7 @@
 using System;
 using System.Globalization;
 
-namespace AumoDekstop.Features.Reports.FinancialStatements.Helpers;
+namespace AumoDesktop.Features.Reports.FinancialStatements.Helpers;
 
 public static class FinancialStatementFormatter
 {

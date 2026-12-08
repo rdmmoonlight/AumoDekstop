@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace AumoDekstop.Features.JournalEntry.Models;
+namespace AumoDesktop.Features.JournalEntry.Models;
 
 public record JournalEntryLineDto(
     int AccountId,

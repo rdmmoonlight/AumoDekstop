@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Window
-    x:Class="AumoDekstop.MainWindow"
+    x:Class="AumoDesktop.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:ribbon="using:AumoDekstop.Shell.Ribbon"
-    xmlns:status="using:AumoDekstop.Shell.Status"
-    Title="AumoDekstop">
+    xmlns:ribbon="using:AumoDesktop.Shell.Ribbon"
+    xmlns:status="using:AumoDesktop.Shell.Status"
+    Title="AumoDesktop">
 
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <Grid.RowDefinitions>

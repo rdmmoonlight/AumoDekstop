@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.Reports.Worksheet;
+namespace AumoDesktop.Features.Reports.Worksheet;
 
 public sealed partial class WorksheetTable : UserControl, INotifyPropertyChanged
 {

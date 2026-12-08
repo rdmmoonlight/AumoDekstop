@@ -4,10 +4,10 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
 
-namespace AumoDekstop.Features.ChartOfAccounts.Services;
+namespace AumoDesktop.Features.ChartOfAccounts.Services;
 
 public record GetChartOfAccountsParams(
     string? Search = null,

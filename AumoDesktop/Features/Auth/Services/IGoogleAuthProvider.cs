@@ -1,4 +1,4 @@
-namespace AumoDekstop.Features.Auth.Services;
+namespace AumoDesktop.Features.Auth.Services;
 
 public interface IGoogleAuthProvider
 {

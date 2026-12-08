@@ -1,8 +1,8 @@
-using AumoDekstop.Features.Auth.ViewModels;
+using AumoDesktop.Features.Auth.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.Auth.Views;
+namespace AumoDesktop.Features.Auth.Views;
 
 public sealed partial class GoogleSignInControl : UserControl
 {

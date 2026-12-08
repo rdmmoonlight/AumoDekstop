@@ -1,5 +1,5 @@
 <ContentDialog
-    x:Class="AumoDekstop.Features.Periods.Dialogs.OpenNewPeriodDialog"
+    x:Class="AumoDesktop.Features.Periods.Dialogs.OpenNewPeriodDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Buka Periode Baru"
@@ -9,7 +9,7 @@
     PrimaryButtonClick="ContentDialog_PrimaryButtonClick">
 
     <StackPanel Spacing="16"
-            MinWidth="360">
+                MinWidth="360">
         <!-- DialogDescription -->
         <TextBlock
             Text="Pilih rentang tanggal untuk membuka periode buku kas baru."
@@ -58,8 +58,8 @@
             Spacing="8"
             Visibility="Collapsed">
             <ProgressRing IsActive="True"
-                    Width="16"
-                    Height="16"/>
+                          Width="16"
+                          Height="16"/>
             <TextBlock
                 Text="Menyimpan periode..."
                 Style="{ThemeResource CaptionTextBlockStyle}"

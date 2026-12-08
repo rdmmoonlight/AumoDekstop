@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.Periods.Controls;
+namespace AumoDesktop.Features.Periods.Controls;
 
 public sealed partial class PeriodsAlertsControl : UserControl
 {

@@ -5,10 +5,10 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Shared.Http;
-using AumoDekstop.Services;
+using AumoDesktop.Features.Shared.Http;
+using AumoDesktop.Services;
 
-namespace AumoDekstop.Services.Api;
+namespace AumoDesktop.Services.Api;
 
 public class ApiService : IApiService
 {

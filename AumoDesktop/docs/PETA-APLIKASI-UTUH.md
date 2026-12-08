@@ -1,6 +1,6 @@
-# Peta Menuju Aplikasi Utuh — AumoDekstop
+# Peta Menuju Aplikasi Utuh — AumoDesktop
 
-Dasar: repo `rdmmoonlight/AumoDekstop` (commit `683af43`) dibandingkan dengan backend `rdmmoonlight/aumo-finance` → `backend/AumoBackend`.
+Dasar: repo `rdmmoonlight/AumoDesktop` (commit `683af43`) dibandingkan dengan backend `rdmmoonlight/aumo-finance` → `backend/AumoBackend`.
 Cakupan: sambungan ke backend, komponen bersama (`Features/Shared`), dan kelengkapan halaman.
 
 ## Berkas Panduan
@@ -15,7 +15,7 @@ Cakupan: sambungan ke backend, komponen bersama (`Features/Shared`), dan kelengk
 Kerjakan berurutan. Satu langkah = satu commit. Setiap commit wajib lolos:
 
 ```powershell
-dotnet build AumoDekstop.csproj -c Debug -p:Platform=x64 -p:WindowsPackageType=None --no-self-contained
+dotnet build AumoDesktop.csproj -c Debug -p:Platform=x64 -p:WindowsPackageType=None --no-self-contained
 ```
 
 ## Aturan Wajib (dari `docs/ATURAN-REPO.md`)
@@ -23,7 +23,7 @@ dotnet build AumoDekstop.csproj -c Debug -p:Platform=x64 -p:WindowsPackageType=N
 - Model UI memakai `class` dengan `{ get; set; }`. Tidak memakai `record` dan `init`.
 - Tidak memanggil `Bindings.Update()` secara sembarangan.
 - Setiap `<DataTemplate>` yang memakai `{x:Bind}` wajib punya `x:DataType`.
-- Namespace fitur baru diawali `AumoDekstop.Features.` dan ditulis paling atas, sebelum `using`.
+- Namespace fitur baru diawali `AumoDesktop.Features.` dan ditulis paling atas, sebelum `using`.
 - Logika akuntansi tetap di backend. Desktop hanya menampilkan dan mengirim data.
 
 ## Posisi Saat Ini (ringkas)
@@ -80,7 +80,7 @@ Backend menambahkan awalan `api/v1` lewat `ApiVersionPrefixConvention`. Rute pad
 | K1   | Desktop memakai JWT Bearer (`IsMobileClient = true`), bukan cookie. Sesuai README backend: web memakai cookie, klien non-browser memakai JWT.     |
 | K2   | Satu `HttpClient` bernama `AumoApi` dengan dua handler: `ColdStartRetryHandler` dan `AuthHeaderHandler`. Cookie dimatikan (`UseCookies = false`). |
 | K3   | Semua service memakai `ApiService` sebagai satu-satunya pintu. Tidak ada `HttpClient` mentah di service fitur.                                    |
-| K4   | Folder komponen bersama berada di `Features/Shared`. Alasan: namespace wajib `AumoDekstop.Features.*`.                                            |
+| K4   | Folder komponen bersama berada di `Features/Shared`. Alasan: namespace wajib `AumoDesktop.Features.*`.                                            |
 | K5   | Dependensi satu arah: `Features/*` boleh memakai `Features/Shared`. `Features/Shared` tidak boleh memakai fitur lain.                             |
 | K6   | Desktop mengikuti backend. Endpoint yang belum ada di backend tidak ditebak. Tombolnya dinonaktifkan sampai backend siap.                         |
 | K7   | Pendaftaran akun disembunyikan sampai backend menyediakan endpoint.                                                                               |

@@ -1,4 +1,4 @@
-namespace AumoDekstop.Features.Reports.FinancialStatements.Models;
+namespace AumoDesktop.Features.Reports.FinancialStatements.Models;
 
 public sealed class StatementOfFinancialPositionParams
 {

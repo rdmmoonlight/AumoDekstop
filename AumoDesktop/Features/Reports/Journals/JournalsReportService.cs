@@ -2,9 +2,9 @@ using System;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Services.Api;
 
-namespace AumoDekstop.Features.Reports.Journals.Services;
+namespace AumoDesktop.Features.Reports.Journals.Services;
 
 public interface IJournalsReportService
 {

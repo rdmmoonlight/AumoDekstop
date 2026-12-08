@@ -3,7 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Markup;
 
-namespace AumoDekstop.Features.Reports.GeneralLedgers;
+namespace AumoDesktop.Features.Reports.GeneralLedgers;
 
 [ContentProperty(Name = nameof(ActionContent))]
 public sealed partial class GeneralLedgersNoPeriodState : UserControl

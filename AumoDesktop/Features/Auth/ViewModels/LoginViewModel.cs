@@ -1,9 +1,9 @@
-using AumoDekstop.Features.Auth.Models;
-using AumoDekstop.Features.Auth.Services;
+using AumoDesktop.Features.Auth.Models;
+using AumoDesktop.Features.Auth.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace AumoDekstop.Features.Auth.ViewModels;
+namespace AumoDesktop.Features.Auth.ViewModels;
 
 public partial class LoginViewModel : ObservableObject
 {

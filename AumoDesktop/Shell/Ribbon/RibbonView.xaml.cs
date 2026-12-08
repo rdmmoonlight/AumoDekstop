@@ -2,7 +2,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Shell.Ribbon;
+namespace AumoDesktop.Shell.Ribbon;
 /// <summary>Ribbon utama: baris tab + panel tombol per tab.</summary>
 public sealed partial class RibbonView : UserControl
 {

@@ -1,4 +1,4 @@
-namespace AumoDekstop.Services.Api;
+namespace AumoDesktop.Services.Api;
 
 internal static class ApiEndpointHelper
 {

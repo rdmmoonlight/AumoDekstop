@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
-using AumoDekstop.Features.Periods.Models;
+using AumoDesktop.Features.Periods.Models;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.Periods.Controls;
+namespace AumoDesktop.Features.Periods.Controls;
 
 public sealed partial class PeriodsTableControl : UserControl
 {

@@ -1,15 +1,16 @@
 <Page
-    x:Class="AumoDekstop.Features.Reports.TrialBalances.Views.UnadjustedTrialBalancePage"
+    x:Class="AumoDesktop.Features.Reports.TrialBalances.Views.UnadjustedTrialBalancePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:controls="using:AumoDekstop.Features.Reports.TrialBalances.Controls"
+    xmlns:controls="using:AumoDesktop.Features.Reports.TrialBalances.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
     <Page.Resources>
         <!-- text-sky-500 (#0EA5E9) -->
-        <SolidColorBrush x:Key="SkyHeaderBrush" Color="#0EA5E9"/>
+        <SolidColorBrush x:Key="SkyHeaderBrush"
+                Color="#0EA5E9"/>
     </Page.Resources>
 
     <ScrollViewer>
@@ -40,7 +41,8 @@
 
                 <!-- Page Header -->
                 <StackPanel Spacing="4">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <StackPanel Orientation="Horizontal"
+                            Spacing="8">
                         <!-- List Icon (size=22, sky-500) -->
                         <FontIcon
                             VerticalAlignment="Center"

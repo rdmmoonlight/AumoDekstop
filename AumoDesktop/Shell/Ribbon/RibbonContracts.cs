@@ -1,4 +1,4 @@
-namespace AumoDekstop.Shell.Ribbon;
+namespace AumoDesktop.Shell.Ribbon;
 
 /// <summary>Id perintah yang dikirim tombol ribbon (diisi lewat atribut CommandId di XAML).</summary>
 public static class RibbonCommand

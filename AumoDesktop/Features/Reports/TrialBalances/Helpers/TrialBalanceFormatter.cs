@@ -2,7 +2,7 @@
 using System;
 using System.Globalization;
 
-namespace AumoDekstop.Features.Reports.TrialBalances.Helpers;
+namespace AumoDesktop.Features.Reports.TrialBalances.Helpers;
 
 public static class TrialBalanceFormatter
 {

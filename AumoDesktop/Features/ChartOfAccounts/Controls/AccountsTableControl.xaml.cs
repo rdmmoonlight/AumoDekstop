@@ -7,7 +7,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 
-namespace AumoDekstop.Features.ChartOfAccounts.Controls;
+namespace AumoDesktop.Features.ChartOfAccounts.Controls;
 
 public sealed partial class AccountsTableControl : UserControl
 {

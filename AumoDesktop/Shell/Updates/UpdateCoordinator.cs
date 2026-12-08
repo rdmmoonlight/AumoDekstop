@@ -1,8 +1,8 @@
-using AumoDekstop.Services;
+using AumoDesktop.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Shell.Updates;
+namespace AumoDesktop.Shell.Updates;
 /// <summary>Pengecekan, dialog, dan pemasangan pembaruan aplikasi.</summary>
 public sealed class UpdateCoordinator
 {

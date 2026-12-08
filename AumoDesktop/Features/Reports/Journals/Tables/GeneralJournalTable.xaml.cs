@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.Reports.Journals;
+namespace AumoDesktop.Features.Reports.Journals;
 
 public sealed partial class GeneralJournalTable : UserControl, INotifyPropertyChanged
 {

@@ -8,7 +8,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.JournalEntry.Controls;
+namespace AumoDesktop.Features.JournalEntry.Controls;
 
 public sealed class AccountOption
 {

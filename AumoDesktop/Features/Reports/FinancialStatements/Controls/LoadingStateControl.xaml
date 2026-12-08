@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="AumoDekstop.Features.Reports.FinancialStatements.Controls.LoadingStateControl"
+    x:Class="AumoDesktop.Features.Reports.FinancialStatements.Controls.LoadingStateControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,7 +8,8 @@
 
     <UserControl.Resources>
         <!-- Tailwind Emerald-600 (#059669) -->
-        <SolidColorBrush x:Key="Emerald600Brush" Color="#059669"/>
+        <SolidColorBrush x:Key="Emerald600Brush"
+                Color="#059669"/>
     </UserControl.Resources>
 
     <!-- Card Container (min-h-[300px], p-8 = 32px, rounded-lg) -->

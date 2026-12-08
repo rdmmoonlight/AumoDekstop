@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Services.Api;
 
-namespace AumoDekstop.Features.Reports.Worksheet;
+namespace AumoDesktop.Features.Reports.Worksheet;
 
 public interface IWorksheetService
 {

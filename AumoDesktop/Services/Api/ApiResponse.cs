@@ -1,4 +1,4 @@
-namespace AumoDekstop.Services.Api;
+namespace AumoDesktop.Services.Api;
 
 /// <summary>
 /// Pembungkus standar untuk semua respons dari backend Aumo.

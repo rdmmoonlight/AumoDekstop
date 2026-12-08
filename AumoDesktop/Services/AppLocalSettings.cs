@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 
-namespace AumoDekstop.Services;
+namespace AumoDesktop.Services;
 /// <summary>
-/// Penyimpanan pengaturan lokal berbasis file JSON di %LOCALAPPDATA%\AumoDekstop\settings.json.
+/// Penyimpanan pengaturan lokal berbasis file JSON di %LOCALAPPDATA%\AumoDesktop\settings.json.
 /// Pengganti ApplicationData.Current.LocalSettings, yang melempar exception pada aplikasi
 /// unpackaged (WindowsPackageType=None) karena tidak memiliki package identity.
 /// </summary>
@@ -15,7 +15,7 @@ public static class AppLocalSettings
     private static readonly object _lock = new();
     private static readonly string _folder = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "AumoDekstop");
+        "AumoDesktop");
     private static readonly string _filePath = Path.Combine(_folder, "settings.json");
 
     private static Dictionary<string, string>? _cache;

@@ -7,14 +7,14 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.JournalEntry.Controls;
-using AumoDekstop.Features.JournalEntry.Models;
-using AumoDekstop.Features.JournalEntry.Services;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Features.JournalEntry.Controls;
+using AumoDesktop.Features.JournalEntry.Models;
+using AumoDesktop.Features.JournalEntry.Services;
+using AumoDesktop.Services.Api;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace AumoDekstop.Features.JournalEntry.ViewModels;
+namespace AumoDesktop.Features.JournalEntry.ViewModels;
 
 public partial class JournalEntryFormViewModel : ObservableObject
 {

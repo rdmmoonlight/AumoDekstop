@@ -6,7 +6,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 
-namespace AumoDekstop.Features.Reports.TrialBalances.Controls;
+namespace AumoDesktop.Features.Reports.TrialBalances.Controls;
 
 public sealed partial class BalanceAlertControl : UserControl, INotifyPropertyChanged
 {

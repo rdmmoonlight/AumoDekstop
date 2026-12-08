@@ -1,12 +1,12 @@
 <Page
-    x:Class="AumoDekstop.Features.Reports.GeneralLedgers.Views.GeneralLedgersTemporaryPage"
+    x:Class="AumoDesktop.Features.Reports.GeneralLedgers.Views.GeneralLedgersTemporaryPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:AumoDekstop.Features.Reports.GeneralLedgers"
-    xmlns:headers="using:AumoDekstop.Features.Reports.GeneralLedgers.Headers"
-    xmlns:cards="using:AumoDekstop.Features.Reports.GeneralLedgers.Cards"
+    xmlns:local="using:AumoDesktop.Features.Reports.GeneralLedgers"
+    xmlns:headers="using:AumoDesktop.Features.Reports.GeneralLedgers.Headers"
+    xmlns:cards="using:AumoDesktop.Features.Reports.GeneralLedgers.Cards"
     mc:Ignorable="d">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">

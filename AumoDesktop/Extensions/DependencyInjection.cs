@@ -1,28 +1,28 @@
 using System;
 using System.Net.Http;
-using AumoDekstop.Features.Auth.Services;
-using AumoDekstop.Features.Auth.ViewModels;
-using AumoDekstop.Features.ChartOfAccounts;
-using AumoDekstop.Features.ChartOfAccounts.Services;
-using AumoDekstop.Features.ChartOfAccounts.Views;
-using AumoDekstop.Features.JournalEntry.Services;
-using AumoDekstop.Features.JournalEntry.ViewModels;
-using AumoDekstop.Features.Periods.Services;
-using AumoDekstop.Features.Periods.ViewModels;
-using AumoDekstop.Features.Reports.FinancialStatements.Services;
-using AumoDekstop.Features.Reports.FinancialStatements.ViewModels;
-using AumoDekstop.Features.Reports.FinancialStatements.Views;
-using AumoDekstop.Features.Reports.GeneralLedgers;
-using AumoDekstop.Features.Reports.TrialBalances.Services;
-using AumoDekstop.Features.Reports.TrialBalances.ViewModels;
-using AumoDekstop.Features.Reports.TrialBalances.Views;
-using AumoDekstop.Features.Reports.Worksheet;
-using AumoDekstop.Features.Shared.Http;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Features.Auth.Services;
+using AumoDesktop.Features.Auth.ViewModels;
+using AumoDesktop.Features.ChartOfAccounts;
+using AumoDesktop.Features.ChartOfAccounts.Services;
+using AumoDesktop.Features.ChartOfAccounts.Views;
+using AumoDesktop.Features.JournalEntry.Services;
+using AumoDesktop.Features.JournalEntry.ViewModels;
+using AumoDesktop.Features.Periods.Services;
+using AumoDesktop.Features.Periods.ViewModels;
+using AumoDesktop.Features.Reports.FinancialStatements.Services;
+using AumoDesktop.Features.Reports.FinancialStatements.ViewModels;
+using AumoDesktop.Features.Reports.FinancialStatements.Views;
+using AumoDesktop.Features.Reports.GeneralLedgers;
+using AumoDesktop.Features.Reports.TrialBalances.Services;
+using AumoDesktop.Features.Reports.TrialBalances.ViewModels;
+using AumoDesktop.Features.Reports.TrialBalances.Views;
+using AumoDesktop.Features.Reports.Worksheet;
+using AumoDesktop.Features.Shared.Http;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AumoDekstop.Extensions;
+namespace AumoDesktop.Extensions;
 
 public static class DependencyInjection
 {
@@ -37,7 +37,7 @@ public static class DependencyInjection
         {
             client.BaseAddress = new Uri(ApiConfig.BaseUrl);
             client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
-            client.DefaultRequestHeaders.UserAgent.ParseAdd($"AumoDekstop/{GitHubUpdateService.GetCurrentVersionString()}");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd($"AumoDesktop/{GitHubUpdateService.GetCurrentVersionString()}");
             client.DefaultRequestHeaders.TryAddWithoutValidation("X-Client-Platform", "Windows-Desktop");
 
             // Timeout per-request cukup 30-45 detik karena retry loop dikelola di level ApiService

@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace AumoDekstop.Features.Periods.Helpers;
+namespace AumoDesktop.Features.Periods.Helpers;
 
 public static class PeriodFormatter
 {

@@ -5,7 +5,7 @@ using System.Windows.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.Reports.TrialBalances.Controls;
+namespace AumoDesktop.Features.Reports.TrialBalances.Controls;
 
 public sealed partial class NoPeriodCardControl : UserControl, INotifyPropertyChanged
 {

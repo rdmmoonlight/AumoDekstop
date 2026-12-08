@@ -1,9 +1,9 @@
-using AumoDekstop.Features.ChartOfAccounts.Dialogs;
+using AumoDesktop.Features.ChartOfAccounts.Dialogs;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.ChartOfAccounts.Views;
+namespace AumoDesktop.Features.ChartOfAccounts.Views;
 
 public sealed partial class ChartOfAccountsPage : Page
 {

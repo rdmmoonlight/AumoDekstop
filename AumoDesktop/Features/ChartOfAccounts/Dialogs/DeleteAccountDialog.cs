@@ -6,7 +6,7 @@ using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 
-namespace AumoDekstop.Features.ChartOfAccounts.Dialogs;
+namespace AumoDesktop.Features.ChartOfAccounts.Dialogs;
 
 public static class DeleteAccountDialog
 {

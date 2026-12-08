@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace AumoDekstop.Features.Auth.Models;
+namespace AumoDesktop.Features.Auth.Models;
 
 // ==========================================
 // 1. Model dari types.ts

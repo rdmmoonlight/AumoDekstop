@@ -6,16 +6,16 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using AumoDekstop.Features.JournalEntry.Controls;
-using AumoDekstop.Features.JournalEntry.Models;
-using AumoDekstop.Features.JournalEntry.Services;
-using AumoDekstop.Features.JournalEntry.ViewModels;
+using AumoDesktop.Features.JournalEntry.Controls;
+using AumoDesktop.Features.JournalEntry.Models;
+using AumoDesktop.Features.JournalEntry.Services;
+using AumoDesktop.Features.JournalEntry.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 
-namespace AumoDekstop.Features.JournalEntry.Views;
+namespace AumoDesktop.Features.JournalEntry.Views;
 
 public sealed partial class JournalEntryPage : Page, INotifyPropertyChanged
 {

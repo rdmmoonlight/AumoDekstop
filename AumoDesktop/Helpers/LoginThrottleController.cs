@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Dispatching;
 
-namespace AumoDekstop.Helpers;
+namespace AumoDesktop.Helpers;
 
 public partial class LoginThrottleController : ObservableObject, IDisposable
 {

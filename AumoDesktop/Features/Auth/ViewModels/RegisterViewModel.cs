@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace AumoDekstop.Features.Auth.ViewModels;
+namespace AumoDesktop.Features.Auth.ViewModels;
 
 public partial class RegisterViewModel : ObservableObject
 {

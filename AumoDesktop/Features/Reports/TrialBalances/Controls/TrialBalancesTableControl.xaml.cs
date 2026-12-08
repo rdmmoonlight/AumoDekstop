@@ -4,12 +4,12 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using AumoDekstop.Features.Reports.TrialBalances.Helpers;
-using AumoDekstop.Features.Reports.TrialBalances.Models;
+using AumoDesktop.Features.Reports.TrialBalances.Helpers;
+using AumoDesktop.Features.Reports.TrialBalances.Models;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop.Features.Reports.TrialBalances.Controls;
+namespace AumoDesktop.Features.Reports.TrialBalances.Controls;
 
 public sealed partial class TrialBalancesTableControl : UserControl, INotifyPropertyChanged
 {

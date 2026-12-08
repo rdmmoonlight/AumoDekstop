@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="AumoDekstop.Features.Reports.FinancialStatements.Controls.ErrorAlertControl"
+    x:Class="AumoDesktop.Features.Reports.FinancialStatements.Controls.ErrorAlertControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,11 +8,16 @@
 
     <UserControl.Resources>
         <!-- Tailwind Red Palette -->
-        <SolidColorBrush x:Key="Red50Brush" Color="#FEF2F2"/>
-        <SolidColorBrush x:Key="Red200Brush" Color="#FECACA"/>
-        <SolidColorBrush x:Key="Red600Brush" Color="#DC2626"/>
-        <SolidColorBrush x:Key="Red700Brush" Color="#B91C1C"/>
-        <SolidColorBrush x:Key="Red800Brush" Color="#991B1B"/>
+        <SolidColorBrush x:Key="Red50Brush"
+                Color="#FEF2F2"/>
+        <SolidColorBrush x:Key="Red200Brush"
+                Color="#FECACA"/>
+        <SolidColorBrush x:Key="Red600Brush"
+                Color="#DC2626"/>
+        <SolidColorBrush x:Key="Red700Brush"
+                Color="#B91C1C"/>
+        <SolidColorBrush x:Key="Red800Brush"
+                Color="#991B1B"/>
     </UserControl.Resources>
 
     <Border
@@ -64,7 +69,8 @@
                     CornerRadius="6"
                     Foreground="White"
                     Visibility="{x:Bind HasRetryAction, Mode=OneWay}">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <StackPanel Orientation="Horizontal"
+                            Spacing="8">
                         <FontIcon
                             VerticalAlignment="Center"
                             FontFamily="{ThemeResource SymbolThemeFontFamily}"

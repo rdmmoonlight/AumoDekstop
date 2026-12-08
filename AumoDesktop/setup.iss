@@ -1,5 +1,5 @@
-; --- KONFIGURASI DASAR (MERUJUK KE AumoDekstop.csproj) ---
-#define MyAppName "AumoDekstop"
+; --- KONFIGURASI DASAR (MERUJUK KE AumoDesktop.csproj) ---
+#define MyAppName "AumoDesktop"
 
 ; Bungkus dengan #ifndef agar parameter /DMyAppVersion dari GitHub Actions tidak tertimpa
 #ifndef MyAppVersion
@@ -10,7 +10,7 @@
 #endif
 
 #define MyAppPublisher "B&RC"
-#define MyAppExeName "AumoDekstop.exe"
+#define MyAppExeName "AumoDesktop.exe"
 #define CertThumbprint "0569E0943DADA39CE0CD06CE2F09A0CA1B6A4B4E"
 #define TargetRID "win-x64"
 

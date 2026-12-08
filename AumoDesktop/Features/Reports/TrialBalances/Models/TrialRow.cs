@@ -1,8 +1,8 @@
 
 using System.Text.Json.Serialization;
-using AumoDekstop.Features.Reports.TrialBalances.Helpers;
+using AumoDesktop.Features.Reports.TrialBalances.Helpers;
 
-namespace AumoDekstop.Features.Reports.TrialBalances.Models;
+namespace AumoDesktop.Features.Reports.TrialBalances.Models;
 
 public sealed class RawTrialRow
 {

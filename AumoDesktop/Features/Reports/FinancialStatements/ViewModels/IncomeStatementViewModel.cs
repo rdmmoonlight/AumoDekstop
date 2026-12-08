@@ -2,12 +2,12 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Reports.FinancialStatements.Models;
-using AumoDekstop.Features.Reports.FinancialStatements.Services;
+using AumoDesktop.Features.Reports.FinancialStatements.Models;
+using AumoDesktop.Features.Reports.FinancialStatements.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace AumoDekstop.Features.Reports.FinancialStatements.ViewModels;
+namespace AumoDesktop.Features.Reports.FinancialStatements.ViewModels;
 
 public sealed partial class IncomeStatementViewModel : ObservableObject
 {

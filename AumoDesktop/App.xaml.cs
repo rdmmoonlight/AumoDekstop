@@ -3,13 +3,13 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
-using AumoDekstop.Extensions;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Extensions;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 
-namespace AumoDekstop;
+namespace AumoDesktop;
 
 public partial class App : Application
 {

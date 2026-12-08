@@ -1,10 +1,10 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Reports.FinancialStatements.Models;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Features.Reports.FinancialStatements.Models;
+using AumoDesktop.Services.Api;
 
-namespace AumoDekstop.Features.Reports.FinancialStatements.Services;
+namespace AumoDesktop.Features.Reports.FinancialStatements.Services;
 
 public interface IFinancialStatementsApiService
 {

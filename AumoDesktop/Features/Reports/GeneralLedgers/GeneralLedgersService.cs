@@ -4,9 +4,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Services.Api;
+using AumoDesktop.Services.Api;
 
-namespace AumoDekstop.Features.Reports.GeneralLedgers;
+namespace AumoDesktop.Features.Reports.GeneralLedgers;
 
 public interface IGeneralLedgersService
 {

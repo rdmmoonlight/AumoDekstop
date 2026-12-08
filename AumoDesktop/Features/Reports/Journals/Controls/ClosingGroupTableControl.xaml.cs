@@ -12,7 +12,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI.Text;
 
-namespace AumoDekstop.Features.Reports.Journals.Controls;
+namespace AumoDesktop.Features.Reports.Journals.Controls;
 
 public sealed class ClosingJournalLineDisplayItem
 {

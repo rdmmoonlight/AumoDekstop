@@ -1,9 +1,9 @@
 
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using AumoDekstop.Features.Reports.FinancialStatements.Helpers;
+using AumoDesktop.Features.Reports.FinancialStatements.Helpers;
 
-namespace AumoDekstop.Features.Reports.FinancialStatements.Models;
+namespace AumoDesktop.Features.Reports.FinancialStatements.Models;
 // --- Common / Shared Types ---
 
 public sealed class FinancialPeriod

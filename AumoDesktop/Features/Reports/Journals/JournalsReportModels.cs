@@ -9,7 +9,7 @@ using Microsoft.UI.Xaml.Media;
 using Windows.UI;
 using Windows.UI.Text;
 
-namespace AumoDekstop.Features.Reports.Journals;
+namespace AumoDesktop.Features.Reports.Journals;
 #region Formatter Helpers (Konversi dari format.ts)
 
 public static class JournalFormatter

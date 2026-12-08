@@ -1,12 +1,12 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using AumoDekstop.Features.Periods.Models;
-using AumoDekstop.Features.Periods.Services;
+using AumoDesktop.Features.Periods.Models;
+using AumoDesktop.Features.Periods.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace AumoDekstop.Features.Periods.ViewModels;
+namespace AumoDesktop.Features.Periods.ViewModels;
 
 public sealed partial class CreatePeriodFormViewModel : ObservableObject
 {

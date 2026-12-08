@@ -1,14 +1,14 @@
 
-using AumoDekstop.Features.ChartOfAccounts.Views;
-using AumoDekstop.Features.Periods.ViewModels;
-using AumoDekstop.Features.Periods.Views;
-using AumoDekstop.Services;
-using AumoDekstop.Services.Api;
-using AumoDekstop.Shell.Ribbon;
+using AumoDesktop.Features.ChartOfAccounts.Views;
+using AumoDesktop.Features.Periods.ViewModels;
+using AumoDesktop.Features.Periods.Views;
+using AumoDesktop.Services;
+using AumoDesktop.Services.Api;
+using AumoDesktop.Shell.Ribbon;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml.Controls;
 
-namespace AumoDekstop;
+namespace AumoDesktop;
 
 public sealed partial class MainWindow
 {
